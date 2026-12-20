@@ -1,1108 +1,2799 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Himalaya Singh | Engineering Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
+<title>Himalaya Singh | Computational Mechanics & Multiphysics Simulation Engineer</title>
 
-    :root {
-      --bg-1: #050816;
-      --bg-2: #0b1230;
-      --card: rgba(255, 255, 255, 0.075);
-      --card-strong: rgba(255, 255, 255, 0.11);
-      --border: rgba(255, 255, 255, 0.16);
-      --text: #f8fbff;
-      --muted: #c8d4ff;
-      --soft: #91a4d8;
-      --primary: #7c3aed;
-      --secondary: #06b6d4;
-      --accent: #22c55e;
-      --warm: #f59e0b;
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
-      --radius: 24px;
-    }
+<meta name="description" content="Engineering portfolio of Himalaya Singh, M.Tech Mechanical Design, IIT Madras. Computational mechanics, nonlinear FEA, CFD, multiphysics simulation, mathematical modelling, scientific AI and engineering software development.">
 
-    * {
-      box-sizing: border-box;
-    }
+<style>
+:root {
+    --bg: #0a1019;
+    --surface: #121c29;
+    --surface2: #192636;
+    --border: #2d4054;
+    --text: #f2f6fc;
+    --muted: #a1b3c9;
+    --primary: #8ce4f9;
+    --accent: #d8f878;
+    --button-text: #10190a;
+    --shadow: 0 16px 60px rgba(0,0,0,.25);
+    --radius: 18px;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+html[data-theme="light"] {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --surface2: #eaf0f4;
+    --border: #c8d5df;
+    --text: #142333;
+    --muted: #526477;
+    --primary: #08788b;
+    --accent: #386b17;
+    --button-text: #ffffff;
+    --shadow: 0 12px 40px rgba(20,40,60,.08);
+}
 
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.28), transparent 30%),
-        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.25), transparent 28%),
-        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.12), transparent 32%),
-        linear-gradient(135deg, var(--bg-1), var(--bg-2) 52%, #080a1f);
-      color: var(--text);
-      overflow-x: hidden;
-    }
+* {
+    box-sizing: border-box;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 80%);
-      z-index: -2;
-    }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
 
-    body::after {
-      content: "";
-      position: fixed;
-      width: 460px;
-      height: 460px;
-      right: -180px;
-      bottom: -180px;
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 68%);
-      filter: blur(10px);
-      pointer-events: none;
-      z-index: -1;
-      animation: floatGlow 8s ease-in-out infinite alternate;
-    }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
 
-    @keyframes floatGlow {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(-40px, -45px, 0) scale(1.08); }
-    }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 0%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent));
-      z-index: 9999;
-      box-shadow: 0 0 24px rgba(6, 182, 212, 0.9);
-    }
+button, input {
+    font: inherit;
+}
 
-    a {
-      color: inherit;
-    }
+button {
+    cursor: pointer;
+}
 
-    header {
-      position: relative;
-      overflow: hidden;
-      padding: 86px 18px 64px 18px;
-      text-align: center;
-      background:
-        linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(6, 182, 212, 0.12)),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-      border-bottom: 1px solid var(--border);
-      isolation: isolate;
-    }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
 
-    header::before,
-    header::after {
-      content: "";
-      position: absolute;
-      border-radius: 999px;
-      filter: blur(2px);
-      opacity: 0.75;
-      z-index: -1;
-    }
+img {
+    display: block;
+    max-width: 100%;
+}
 
-    header::before {
-      width: 280px;
-      height: 280px;
-      left: 8%;
-      top: -80px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.45), transparent 65%);
-      animation: driftOne 9s ease-in-out infinite alternate;
-    }
+h1, h2, h3, h4, p {
+    margin-top: 0;
+}
 
-    header::after {
-      width: 340px;
-      height: 340px;
-      right: 5%;
-      bottom: -160px;
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.5), transparent 65%);
-      animation: driftTwo 10s ease-in-out infinite alternate;
-    }
+.container {
+    width: min(1250px, calc(100% - 48px));
+    margin: auto;
+}
 
-    @keyframes driftOne {
-      from { transform: translateY(0); }
-      to { transform: translateY(34px) translateX(16px); }
-    }
+[hidden] {
+    display: none !important;
+}
 
-    @keyframes driftTwo {
-      from { transform: translateY(0); }
-      to { transform: translateY(-34px) translateX(-22px); }
-    }
+/* ===================== NAVIGATION ===================== */
 
-    header h1 {
-      margin: 0 0 12px 0;
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 0.95;
-      letter-spacing: -2.5px;
-      background: linear-gradient(90deg, #ffffff, #c7d2fe, #67e8f9, #bbf7d0);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 40px rgba(124, 58, 237, 0.25);
-    }
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
 
-    header p {
-      width: min(920px, 100%);
-      margin: 10px auto;
-      font-size: clamp(15px, 1.8vw, 18px);
-      color: var(--muted);
-      line-height: 1.7;
-    }
+.nav-inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
 
-    header p:first-of-type {
-      color: #eef4ff;
-      font-weight: 650;
-    }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
 
-    .btns {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 28px;
-      padding: 0 18px;
-    }
+.logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
 
-    .btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20);
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-    }
+.nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 650;
+}
 
-    .btn:hover {
-      transform: translateY(-3px);
-      border-color: rgba(103, 232, 249, 0.85);
-      background: rgba(255, 255, 255, 0.13);
-      box-shadow: 0 16px 40px rgba(6, 182, 212, 0.18);
-    }
+.nav-links a:hover {
+    color: var(--accent);
+}
 
-    .btn.primary {
-      background: linear-gradient(135deg, var(--secondary), var(--primary));
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      font-weight: 800;
-      box-shadow: 0 18px 45px rgba(124, 58, 237, 0.35);
-    }
+.nav-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
 
-    .wrap {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 36px 18px 60px;
-    }
+.icon-button {
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    height: 42px;
+    width: 42px;
+}
 
-    section {
-      scroll-margin-top: 32px;
-    }
+.menu-toggle {
+    display: none;
+}
 
-    h2 {
-      position: relative;
-      margin: 42px 0 18px 0;
-      font-size: clamp(26px, 3vw, 38px);
-      letter-spacing: -0.8px;
-    }
+#progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
 
-    h2::after {
-      content: "";
-      display: block;
-      width: 84px;
-      height: 4px;
-      margin-top: 10px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent));
-      box-shadow: 0 0 24px rgba(6, 182, 212, 0.5);
-    }
+/* ===================== BUTTONS ===================== */
 
-    h3 {
-      margin: 0 0 12px 0;
-      font-size: clamp(20px, 2.2vw, 28px);
-      letter-spacing: -0.5px;
-      line-height: 1.25;
-    }
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: var(--button-text);
+    font-size: 14px;
+    font-weight: 750;
+    transition: .2s;
+}
 
-    h4 {
-      margin: 24px 0 12px 0;
-      font-size: 17px;
-      color: #ffffff;
-      letter-spacing: 0.2px;
-    }
+.btn:hover {
+    transform: translateY(-2px);
+}
 
-    .card,
-    .project-card,
-    .skill-box,
-    .contact-item,
-    figure {
-      position: relative;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.052));
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-    }
+.btn.secondary {
+    border-color: var(--border);
+    color: var(--text);
+    background: var(--surface);
+}
 
-    .card,
-    .project-card {
-      padding: clamp(20px, 3vw, 30px);
-      border-radius: var(--radius);
-      margin-bottom: 22px;
-      overflow: hidden;
-    }
+.btn.secondary:hover {
+    border-color: var(--primary);
+}
 
-    .card::before,
-    .project-card::before,
-    .skill-box::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top left, rgba(103, 232, 249, 0.15), transparent 34%);
-      pointer-events: none;
-      opacity: 0.85;
-    }
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
 
-    .project-card {
-      margin-bottom: 34px;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
+/* ===================== HERO ===================== */
 
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(103, 232, 249, 0.42);
-      box-shadow: 0 34px 96px rgba(0, 0, 0, 0.55), 0 0 48px rgba(124, 58, 237, 0.18);
-    }
+.hero {
+    position: relative;
+    padding: 80px 0 45px;
+    background:
+        radial-gradient(ellipse at 80% 20%, rgba(39,129,171,.13), transparent 45%),
+        linear-gradient(90deg, transparent 97%, rgba(100,150,200,.05) 98%),
+        linear-gradient(transparent 97%, rgba(100,150,200,.05) 98%);
+    background-size: auto, 55px 55px, 55px 55px;
+}
 
-    .project-desc,
-    .skill-box p,
-    .contact-item,
-    figcaption,
-    li,
-    .note {
-      color: var(--muted);
-    }
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 45px;
+}
 
-    .project-desc {
-      line-height: 1.85;
-      margin: 12px 0;
-      font-size: 15.5px;
-    }
+.eyebrow {
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
 
-    ul {
-      margin: 14px 0 0 20px;
-      padding: 0;
-    }
+.hero h1 {
+    font-size: clamp(55px, 7vw, 96px);
+    letter-spacing: -5px;
+    line-height: .98;
+    margin-bottom: 24px;
+}
 
-    li {
-      margin-bottom: 10px;
-      line-height: 1.7;
-    }
+.hero h1 span {
+    color: var(--accent);
+    display: block;
+}
 
-    li::marker {
-      color: #67e8f9;
-    }
+.hero h2 {
+    font-size: clamp(23px, 3vw, 32px);
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
 
-    .skills-list {
-      columns: 2;
-      column-gap: 48px;
+.hero p {
+    color: var(--muted);
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    margin-top: 25px;
+    color: var(--muted);
+}
+
+.hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.hero-card-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.hero-image {
+    background: var(--surface2);
+    min-height: 260px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+}
+
+.hero-fallback {
+    font-size: 65px;
+    color: var(--primary);
+    text-align: center;
+    padding: 35px;
+}
+
+.hero-fallback small {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.workflow-main {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 18px;
+    gap: 10px;
+}
+
+.workflow-main div {
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+}
+
+.workflow-main strong {
+    display: block;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+.workflow-main span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ===================== PROFESSIONAL STATISTICS ===================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 40px;
+}
+
+.stat {
+    padding: 24px;
+}
+
+.stat + .stat {
+    border-left: 1px solid var(--border);
+}
+
+.stat strong {
+    display: block;
+    color: var(--accent);
+    font-size: 27px;
+    line-height: 1.2;
+    margin-bottom: 9px;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ===================== SECTIONS ===================== */
+
+section {
+    padding: 65px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4.5vw, 50px);
+    letter-spacing: -1.8px;
+    line-height: 1.15;
+    margin-bottom: 0;
+}
+
+.section-heading p {
+    max-width: 430px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* ===================== PROJECT FILTERS ===================== */
+
+.project-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.filter.active,
+.filter:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.search {
+    min-width: 240px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 9px 14px;
+}
+
+#project-count {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ===================== PROJECT CARDS ===================== */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px;
+}
+
+.project-card,
+.card {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 25px;
+}
+
+.project-card {
+    transition: .25s;
+}
+
+.project-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.project-card.featured {
+    border-top: 3px solid var(--accent);
+}
+
+.project-status {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.project-card h3 {
+    font-size: 24px;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.project-description {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.preview-image {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    margin: 16px 0;
+}
+
+.tags,
+.workflow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 15px 0;
+}
+
+.tag {
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.workflow span {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+details {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 750;
+}
+
+details h4 {
+    margin: 22px 0 8px;
+    color: var(--text);
+}
+
+details li,
+details p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+details ul {
+    padding-left: 20px;
+}
+
+details li {
+    margin-bottom: 9px;
+}
+
+.outcome {
+    padding: 14px;
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+}
+
+.study-panel {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.study-panel p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.load-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.load-grid span {
+    text-align: center;
+    padding: 12px 5px;
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+    background: var(--surface);
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* ===================== GALLERY ===================== */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.gallery figure {
+    margin: 0;
+}
+
+.gallery button {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    transition: .3s;
+}
+
+.gallery button:hover img {
+    transform: scale(1.04);
+}
+
+.gallery figcaption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+#no-results {
+    text-align: center;
+    padding: 28px;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+/* ===================== RESEARCH & SKILLS ===================== */
+
+.two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card h3 {
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.card p,
+.card li {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.research-feature {
+    margin-bottom: 18px;
+    border-left: 3px solid var(--accent);
+}
+
+.research-status {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.check-row {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.check-row strong {
+    color: var(--accent);
+}
+
+/* ===================== CAREER TIMELINE ===================== */
+
+.timeline {
+    display: grid;
+    gap: 14px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 185px 1fr;
+    gap: 20px;
+    padding: 23px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 14px;
+}
+
+.timeline-date {
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.timeline-item h3 {
+    margin-bottom: 5px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.timeline-item strong {
+    color: var(--text);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.journey-gallery {
+    margin-top: 35px;
+}
+
+.journey-gallery .gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ===================== CERTIFICATIONS ===================== */
+
+.certificate-link {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.certificate-link:hover {
+    color: var(--accent);
+}
+
+/* ===================== CONTACT ===================== */
+
+.contact-card {
+    display: grid;
+    grid-template-columns: 1fr .85fr;
+    gap: 25px;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.contact-card h2 {
+    font-size: clamp(32px, 4vw, 50px);
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+}
+
+.contact-card p {
+    color: var(--muted);
+}
+
+.contact-links {
+    display: grid;
+    gap: 10px;
+}
+
+.contact-links a {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.contact-links a:hover {
+    border-color: var(--accent);
+}
+
+.contact-links small {
+    display: block;
+    color: var(--muted);
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ===================== FULL-SCREEN IMAGE VIEWER ===================== */
+
+dialog {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+    width: min(950px, 94vw);
+    max-width: 94vw;
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,.85);
+}
+
+dialog img {
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+/* ===================== RESPONSIVE DESIGN ===================== */
+
+@media(max-width: 1000px) {
+    .nav-links {
+        gap: 13px;
     }
 
     .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .skill-box {
-      border-radius: 20px;
-      padding: 20px;
-      overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+    .hero-grid {
+        gap: 25px;
+    }
+}
+
+@media(max-width: 820px) {
+    .container {
+        width: calc(100% - 32px);
     }
 
-    .skill-box:hover {
-      transform: translateY(-5px);
-      border-color: rgba(34, 197, 94, 0.38);
+    .nav-inner {
+        height: 66px;
     }
 
-    .skill-box h3 {
-      font-size: 18px;
-      margin-bottom: 10px;
+    .menu-toggle {
+        display: block;
     }
 
-    .skill-box p {
-      line-height: 1.7;
-      margin: 0;
-      font-size: 14px;
+    .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 66px;
+        padding: 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 18px;
+    .nav-links.open {
+        display: flex;
     }
 
-    .tag {
-      background: rgba(6, 182, 212, 0.12);
-      color: #e8fbff;
-      border: 1px solid rgba(103, 232, 249, 0.24);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.04);
+    .hero {
+        padding-top: 45px;
     }
 
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 10px;
-    }
-
-    .contact-item {
-      border-radius: 18px;
-      padding: 16px;
-      line-height: 1.6;
-      word-break: break-word;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .contact-item:hover {
-      transform: translateY(-4px);
-      border-color: rgba(103, 232, 249, 0.38);
-    }
-
-    .contact-item a {
-      color: #ffffff;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(103, 232, 249, 0.55);
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 18px;
-    }
-
-    figure {
-      margin: 0;
-      border-radius: 20px;
-      padding: 12px;
-      overflow: hidden;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    figure:hover {
-      transform: translateY(-6px) scale(1.01);
-      border-color: rgba(103, 232, 249, 0.45);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
-    }
-
-    figure img,
-    figure video {
-      width: 100%;
-      height: auto;
-      border-radius: 16px;
-      display: block;
-      background: #000000;
-      transition: transform 0.45s ease, filter 0.45s ease;
-    }
-
-    figure:hover img,
-    figure:hover video {
-      transform: scale(1.018);
-      filter: saturate(1.15) contrast(1.04);
-    }
-
-    figcaption {
-      margin-top: 12px;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .links-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .note {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(124, 58, 237, 0.16));
-      border: 1px solid rgba(103, 232, 249, 0.25);
-      border-radius: 18px;
-      padding: 16px;
-      line-height: 1.7;
-      margin-top: 18px;
-      font-size: 14px;
-    }
-
-
-    .journey-card {
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .journey-hero {
-      position: relative;
-      padding: clamp(22px, 4vw, 36px);
-      background:
-        radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.20), transparent 34%),
-        radial-gradient(circle at 88% 14%, rgba(6, 182, 212, 0.20), transparent 34%),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .journey-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.30);
-      color: #fff7ed;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.35px;
-    }
-
-    .journey-hero h3 {
-      margin-bottom: 10px;
-      max-width: 900px;
-    }
-
-    .journey-hero p {
-      max-width: 900px;
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.8;
-      font-size: 15.5px;
-    }
-
-    .reel-shell {
-      position: relative;
-      overflow: hidden;
-      padding: 22px 0 28px;
-    }
-
-    .reel-shell::before,
-    .reel-shell::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      width: 110px;
-      height: 100%;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .reel-shell::before {
-      left: 0;
-      background: linear-gradient(90deg, rgba(5, 8, 22, 0.95), transparent);
-    }
-
-    .reel-shell::after {
-      right: 0;
-      background: linear-gradient(270deg, rgba(5, 8, 22, 0.95), transparent);
-    }
-
-    .reel-track {
-      display: flex;
-      gap: 18px;
-      width: max-content;
-      padding: 0 18px;
-      animation: cinematicReel 38s linear infinite;
-    }
-
-    .reel-shell:hover .reel-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes cinematicReel {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    .reel-card {
-      position: relative;
-      width: min(320px, 76vw);
-      aspect-ratio: 16 / 10;
-      flex: 0 0 auto;
-      overflow: hidden;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.07);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
-    }
-
-    .reel-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: saturate(1.08) contrast(1.04);
-      transition: transform 0.45s ease, filter 0.45s ease;
-    }
-
-    .reel-card:hover img {
-      transform: scale(1.06);
-      filter: saturate(1.22) contrast(1.08);
-    }
-
-    .reel-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, transparent 42%, rgba(0, 0, 0, 0.78)),
-        radial-gradient(circle at top right, rgba(6, 182, 212, 0.22), transparent 40%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .reel-card span {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 13px;
-      z-index: 2;
-      color: #ffffff;
-      font-size: 14px;
-      line-height: 1.35;
-      font-weight: 800;
-      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-    }
-
-    .journey-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      padding: 0 clamp(18px, 3vw, 28px) clamp(22px, 4vw, 34px);
-    }
-
-    .journey-chip {
-      border-radius: 18px;
-      padding: 15px;
-      background: rgba(255, 255, 255, 0.065);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 14px;
-    }
-
-    .journey-chip strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 15px;
-    }
-
-    strong {
-      color: #ffffff;
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 12px 44px 12px;
-      color: var(--soft);
-      font-size: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 900px) {
-      header {
-        padding: 64px 14px 48px;
-      }
-
-      .skills-list {
-        columns: 1;
-      }
-
-      .skills-grid,
-      .gallery,
-      .contact-grid,
-      .journey-grid {
+    .hero-grid,
+    .project-grid,
+    .two-column,
+    .contact-card {
         grid-template-columns: 1fr;
-      }
-
-      .wrap {
-        padding: 26px 14px 44px;
-      }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        scroll-behavior: auto !important;
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat:nth-child(3) {
+        border-left: 0;
+    }
+
+    .stat:nth-child(n+3) {
+        border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading p {
+        margin-top: 12px;
+    }
+
+    .journey-gallery .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 45px 0;
+    }
+}
+
+@media(max-width: 480px) {
+    .hero h1 {
+        font-size: 58px;
+        letter-spacing: -3px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .nav-resume {
+        display: none;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .gallery img {
+        height: 125px;
+    }
+
+    .project-card {
+        padding: 18px;
+    }
+
+    .stat {
+        padding: 17px;
+    }
+
+    .stat strong {
+        font-size: 23px;
+    }
+
+    .workflow-main {
+        padding: 12px;
+        gap: 5px;
+    }
+
+    .workflow-main div {
+        padding-left: 6px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
         transition: none !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
     }
+}
 
-  </style>
+</style>
 </head>
 
-<body>
-  <div class="scroll-progress"></div>
+<body id="top">
 
-  <header>
-    <h1>Himalaya Singh</h1>
-    <p>Mechanical Design Engineer (M.Tech) | Multiphysics Simulation | CFD & FEM | Simulation Application Development</p>
-    <p>OpenFOAM(CFD) • FEniCSx(FEM) • ANSYS(FEA) • FastAPI • Docker • Cloud/HPC Workflows/Github • AI/ML</p>
+<!-- ===================== NAVIGATION ===================== -->
 
-    <div class="btns">
-      <a class="btn primary" href="#projects">View Projects</a>
-      <a class="btn" href="#skills">Skills</a>
-      <a class="btn" href="#certifications">Certifications</a>
-      <a class="btn" href="#journal">Journal</a>
-      <a class="btn" href="#journey">Journey</a>
-      <a class="btn" href="#contact">Contact</a>
-      <a class="btn" href="Himalaya-Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
-      <a class="btn" href="https://www.linkedin.com/in/himalaya-singh-b29a07236" target="_blank" rel="noreferrer">LinkedIn</a>
-      <a class="btn" href="mailto:aayusingh05@gmail.com">Email</a>
-      <a class="btn" href="tel:+919618142923">Call</a>
+<nav class="navbar">
+
+    <div class="container nav-inner">
+
+        <a href="#top" class="brand">
+            <span class="logo">HS.</span>
+            Himalaya Singh
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#projects">Projects</a>
+            <a href="#journal">Research</a>
+            <a href="#skills">Expertise</a>
+            <a href="#journey">Experience</a>
+            <a href="#certifications">Credentials</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+
+            <button id="themeToggle"
+                    class="icon-button"
+                    aria-label="Change color theme">☀</button>
+
+            <a class="btn nav-resume"
+               href="Himalaya-Resume.pdf"
+               target="_blank"
+               rel="noopener">Résumé ↗</a>
+
+            <button class="icon-button menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false">☰</button>
+        </div>
+
     </div>
-  </header>
 
-  <main class="wrap">
+    <div id="progress"></div>
 
-    <section>
-      <h2>Professional Summary</h2>
-      <div class="card">
-        <p class="project-desc">
-          Mechanical Design Engineer (M.Tech) with experience in multiphysics simulation, finite element analysis,
-          CFD workflows, mathematical modelling, AI/ML and engineering application development. Skilled in building physics based
-          computational models and converting simulation workflows into usable software platforms using Python, FastAPI,
-          Docker, OpenFOAM, FEniCSx, ParaView, and cloud/HPC infrastructure.
+</nav>
+
+<!-- ===================== HERO ===================== -->
+
+<header class="hero">
+
+    <div class="container">
+
+        <div class="hero-grid">
+
+            <div>
+
+                <div class="eyebrow">
+                    Computational Engineering • Mechanical Design • R&D
+                </div>
+
+                <h1>Himalaya <span>Singh.</span></h1>
+
+                <h2>
+                    From governing physics to engineering simulation software.
+                </h2>
+
+                <p>
+                    Mechanical Simulation and Research & Development Engineer
+                    with an M.Tech in Mechanical Design from IIT Madras
+                    and 2.7 years of industry experience as of December 2026.
+                </p>
+
+                <p>
+                    Working across computational mechanics, nonlinear FEM,
+                    structural analysis, CFD, multiphysics modelling,
+                    scientific computing, engineering application development
+                    and physics-informed artificial intelligence.
+                </p>
+
+                <div class="button-row">
+
+                    <a class="btn" href="#projects">
+                        Explore My Work ↓
+                    </a>
+
+                    <a class="btn secondary"
+                       href="Himalaya-Resume.pdf"
+                       target="_blank"
+                       rel="noopener">
+                        Download Résumé
+                    </a>
+
+                    <a class="btn secondary"
+                       href="https://www.linkedin.com/in/himalaya-singh-b29a07236"
+                       target="_blank"
+                       rel="noopener">
+                        LinkedIn ↗
+                    </a>
+
+                </div>
+
+                <div class="hero-meta">
+                    <span>● IIT Madras</span>
+                    <span>● R&D Engineering</span>
+                    <span>● Hyderabad, India</span>
+                </div>
+
+            </div>
+
+            <div class="hero-card">
+
+                <div class="hero-card-header">
+                    <span>COMPUTATIONAL ENGINEERING</span>
+                    <span>● Simulation Workflow</span>
+                </div>
+
+                <div class="hero-image">
+
+                    <img src="Project6/A1.png"
+                         alt="OpenFOAM rotating machinery CFD simulation"
+                         onerror="this.hidden=true;document.getElementById('heroFallback').hidden=false;">
+
+                    <div id="heroFallback" class="hero-fallback" hidden>
+                        ∇
+                        <small>
+                            Physics • Numerical Methods • Engineering
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="workflow-main">
+
+                    <div>
+                        <strong>MODEL</strong>
+                        <span>Physics & CAD</span>
+                    </div>
+
+                    <div>
+                        <strong>SOLVE</strong>
+                        <span>FEM & CFD</span>
+                    </div>
+
+                    <div>
+                        <strong>EVALUATE</strong>
+                        <span>Test & Compare</span>
+                    </div>
+
+                    <div>
+                        <strong>DEPLOY</strong>
+                        <span>Apps & HPC</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <strong>2.7 Years</strong>
+                <span>Industry experience · December 2026</span>
+            </div>
+
+            <div class="stat">
+                <strong>IIT Madras</strong>
+                <span>M.Tech Mechanical Design · 2024</span>
+            </div>
+
+            <div class="stat">
+                <strong>10 Projects</strong>
+                <span>Engineering and research case studies</span>
+            </div>
+
+            <div class="stat">
+                <strong>FEM + CFD</strong>
+                <span>Computational modelling and simulation</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ===================== PROJECTS ===================== -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="eyebrow">Engineering Portfolio</div>
+                <h2>Selected Projects</h2>
+            </div>
+
+            <p>
+                From constitutive mechanics and multiphysics simulation
+                to engineering applications, scientific AI and product design.
+            </p>
+
+        </div>
+
+        <div class="project-controls">
+
+            <div class="filters" id="filters">
+
+                <button class="filter active" data-filter="all">All</button>
+                <button class="filter" data-filter="fea">FEA</button>
+                <button class="filter" data-filter="cfd">CFD</button>
+                <button class="filter" data-filter="research">Research</button>
+                <button class="filter" data-filter="process">Process</button>
+                <button class="filter" data-filter="software">Software</button>
+                <button class="filter" data-filter="design">Design</button>
+                <button class="filter" data-filter="ai">AI / ML</button>
+
+            </div>
+
+            <input type="search"
+                   id="projectSearch"
+                   class="search"
+                   placeholder="Search projects..."
+                   aria-label="Search engineering projects">
+
+        </div>
+
+        <p id="project-count" aria-live="polite"></p>
+
+        <div class="project-grid" id="projectGrid"></div>
+
+        <p id="no-results" hidden>
+            No matching projects found. Try another search or category.
         </p>
-      </div>
-    </section>
 
-    <section id="skills">
-      <h2>Core Competencies</h2>
-      <div class="card">
-        <ul class="skills-list">
-          <li>Finite Element Method (FEM)</li>
-          <li>Computational Mechanics</li>
-          <li>CFD Simulation using OpenFOAM</li>
-          <li>Backend Computational Simulation Engineer</li>
-          <li>Fracture Mechanics</li>
-          <li>Multiphysics Simulation</li>
-          <li>Simulation Application Development</li>
-          <li>FastAPI Backend Development</li>
-          <li>Python Scripting and Automation</li>
-          <li>Docker-Based Simulation Workflows</li>
-          <li>Cloud and HPC Simulation Execution</li>
-          <li>Remote Visualization using ParaView pvserver</li>
-          <li>Stress Analysis</li>
-          <li>Mechanical Design and CAD</li>
-        </ul>
-      </div>
+    </div>
 
-      <h2>Technical Skill Set</h2>
-      <div class="skills-grid">
-        <div class="skill-box">
-          <h3>Simulation & Modelling</h3>
-          <p>ANSYS, OpenFOAM, FEniCS, FEniCSx, SfePy, FEM, CFD, linear and non-linear structural analysis, thermal analysis, stress analysis, 1-way and 2-way multiphysics coupling.</p>
+</section>
+
+<!-- ===================== RESEARCH ===================== -->
+
+<section id="journal">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="eyebrow">Publications & Technical Writing</div>
+                <h2>Research and Knowledge</h2>
+            </div>
+
+            <p>
+                Academic publications, current computational research
+                and independent technical study initiatives.
+            </p>
+
         </div>
 
-        <div class="skill-box">
-          <h3>Application Development</h3>
-          <p>FastAPI, Streamlit, Python backend development, simulation workflow automation, REST API design, run management, result export, and post-processing dashboard integration.</p>
+        <article class="card research-feature">
+
+            <div class="research-status">
+                Manuscript in Preparation
+            </div>
+
+            <h3>
+                Finite Element Modelling of Powder Compaction and
+                Prediction of Tablet Hardness Using Drucker–Prager
+                Cap Plasticity and the Ryshkewitch–Duckworth
+                Relation in FEniCSx
+            </h3>
+
+            <div class="two-column">
+
+                <div>
+
+                    <p>
+                        Research focused on nonlinear constitutive modelling
+                        of MCC101 powder, material densification,
+                        compaction and unloading behaviour,
+                        relative density, porosity, elastic recovery
+                        and tablet breaking force estimation.
+                    </p>
+
+                    <p>
+                        The work combines numerical modelling,
+                        material parameter calibration,
+                        experimental comparisons and sensitivity analysis.
+                    </p>
+
+                    <a class="btn secondary"
+                       href="#mcc101"
+                       data-project-link="mcc101">
+                        Explore Research Case Study
+                    </a>
+
+                </div>
+
+                <div>
+
+                    <div class="check-row">
+                        <strong>Implemented:</strong>
+                        Drucker–Prager Cap constitutive model
+                    </div>
+
+                    <div class="check-row">
+                        <strong>Implemented:</strong>
+                        Relative density and recovery calculations
+                    </div>
+
+                    <div class="check-row">
+                        <strong>Investigated:</strong>
+                        Four compaction force levels
+                    </div>
+
+                    <div class="check-row">
+                        <strong>Investigated:</strong>
+                        Mesh and material parameter sensitivity
+                    </div>
+
+                    <div class="check-row">
+                        Ongoing: stress-ratio sensitivity, uncertainty
+                        assessment, additional verification and independent validation
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <div class="two-column">
+
+            <article class="card">
+
+                <div class="research-status">
+                    Published • July 2021
+                </div>
+
+                <h3>
+                    Design and Analysis of Heat Transfer Rate
+                    from Gas Turbine Blade Using Film Cooling
+                </h3>
+
+                <p>
+                    Published in IJMTST Journal.
+                    Computational fluid dynamics and thermal analysis
+                    of gas turbine blade cooling configurations.
+                </p>
+
+                <img src="Journal/Himalaya%20Singh.jpeg"
+                     alt="Journal publication certificate"
+                     class="preview-image"
+                     onerror="this.hidden=true;">
+
+                <a class="btn"
+                   href="Journal/JOURNAL%20PAPER.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Read Published Journal Paper ↗
+                </a>
+
+            </article>
+
+            <article class="card">
+
+                <div class="research-status">
+                    Technical Study Draft • Version 0.6
+                </div>
+
+                <h3>
+                    From Geometry to Agentic AI
+                </h3>
+
+                <p>
+                    A comprehensive mathematics-first study resource
+                    connecting geometry, linear algebra, probability,
+                    optimization and numerical methods with modern
+                    artificial intelligence and machine learning.
+                </p>
+
+                <div class="study-panel">
+
+                    <h3>538 PDF Pages</h3>
+
+                    <p>
+                        December 2026 comprehensive study draft.
+                        Technical development is ongoing.
+                    </p>
+
+                </div>
+
+                <div class="tags">
+                    <span class="tag">Mathematics</span>
+                    <span class="tag">Machine Learning</span>
+                    <span class="tag">Deep Learning</span>
+                    <span class="tag">Transformers</span>
+                    <span class="tag">Agentic AI</span>
+                    <span class="tag">Scientific ML</span>
+                </div>
+
+                <a class="btn secondary"
+                   href="#ai-book"
+                   data-project-link="ai-book">
+                    Explore Technical Book
+                </a>
+
+            </article>
+
         </div>
 
-        <div class="skill-box">
-          <h3>Programming & Automation</h3>
-          <p>Python, NumPy, SciPy, PyVista, Bash scripting, automated simulation pipelines, data processing, CSV-based post-processing, and engineering graph generation.</p>
+    </div>
+
+</section>
+
+<!-- ===================== EXPERTISE ===================== -->
+
+<section id="skills">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="eyebrow">Engineering Capabilities</div>
+                <h2>Technical Expertise</h2>
+            </div>
+
+            <p>
+                Combining fundamental solid mechanics, computational
+                methods, experimental comparison and software engineering.
+            </p>
+
         </div>
 
-        <div class="skill-box">
-          <h3>Cloud & HPC Infrastructure</h3>
-          <p>Docker containerization, SSH tunneling, ParaView pvserver, remote visualization, client-server architecture, HPC workflows, parallel execution, github and cloud-bursting concepts.</p>
+        <div class="skills-grid" id="skillsGrid"></div>
+
+    </div>
+
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+
+<section id="journey">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="eyebrow">Career and Education</div>
+                <h2>Engineering Journey</h2>
+            </div>
+
+            <p>
+                Industry experience, academic research,
+                internships and professional development.
+            </p>
+
         </div>
 
-        <div class="skill-box">
-          <h3>Geometry, Meshing & Post-Processing</h3>
-          <p>Gmsh, ANSYS Meshing, distributed meshing for large-scale models, ParaView, PyVista, OpenFOAM postProcessing, and automated summary result extraction.</p>
+        <div class="timeline">
+
+            <article class="timeline-item">
+
+                <div class="timeline-date">June 2024 – Present</div>
+
+                <div>
+
+                    <h3>Research and Development Engineer</h3>
+
+                    <strong>
+                        Aizant Drug Research Solutions · Smart Development
+                    </strong>
+
+                    <p>
+                        Computational mechanics, mechanical simulation,
+                        nonlinear FEA, CFD, pharmaceutical process modelling,
+                        backend simulation engineering, engineering applications,
+                        numerical verification and parallel execution.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="timeline-item">
+
+                <div class="timeline-date">2022 – 2024</div>
+
+                <div>
+
+                    <h3>M.Tech in Mechanical Design</h3>
+
+                    <strong>Indian Institute of Technology Madras</strong>
+
+                    <p>
+                        CGPA: 8.06. Research in coupled stress–diffusion
+                        interactions, computational mechanics, structural
+                        mechanics, mechanical transmission systems and FEM.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="timeline-item">
+
+                <div class="timeline-date">June 2021</div>
+
+                <div>
+
+                    <h3>Engineering Internship</h3>
+
+                    <strong>Design Space System</strong>
+
+                    <p>
+                        CAD modelling, computational simulations,
+                        FEA and CFD exposure for mechanical product design
+                        and manufacturability.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="timeline-item">
+
+                <div class="timeline-date">2017 – 2021</div>
+
+                <div>
+
+                    <h3>B.Tech in Mechanical Engineering</h3>
+
+                    <strong>GIET · JNTUK</strong>
+
+                    <p>
+                        CGPA: 8.73. Mechanical engineering,
+                        product design, heat transfer, CFD,
+                        fabrication and academic research.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="timeline-item">
+
+                <div class="timeline-date">May 2019</div>
+
+                <div>
+
+                    <h3>Manufacturing Internship</h3>
+
+                    <strong>Mahindra & Mahindra</strong>
+
+                    <p>
+                        Tractor component manufacturing,
+                        assembly, quality control and
+                        design-for-manufacturing exposure.
+                    </p>
+
+                </div>
+
+            </article>
+
         </div>
 
-        <div class="skill-box">
-          <h3>Design, CAD & Standards</h3>
-          <p>Creo, Fusion 360, Solid Edge, AutoCAD, mechanical design, ASME, ISO/ASTM, Eurocode, and engineering documentation.</p>
-        </div>
-      </div>
-    </section>
+        <div class="journey-gallery">
 
-    <section id="projects">
-      <h2>Projects</h2>
+            <h3>Academic and Professional Moments</h3>
 
-      <div class="project-card" id="cfd-openfoam">
-        <h3>CFD Simulation Application Development Using OpenFOAM, FastAPI, Docker and ParaView</h3>
+            <div class="gallery" id="journeyGallery"></div>
 
-        <p class="project-desc">
-          Developed a CFD simulation workflow for stirred tank and rotating machinery analysis using OpenFOAM with AMI-based
-          rotating zone setup. The project connects CFD modelling, backend application development, Docker-based execution,
-          cloud/HPC workflow design, and ParaView client-server visualization into a complete simulation platform.
-        </p>
-
-        <ul>
-          <li>Built OpenFOAM CFD workflows for stirred tank simulation using AMI interface and rotating impeller motion.</li>
-          <li>Integrated simulation execution with a FastAPI backend and Docker containerized OpenFOAM environment.</li>
-          <li>Designed case-generation logic where user inputs create a new run folder without modifying the original template case.</li>
-          <li>Supported serial and parallel execution workflows for local, cloud, and HPC-style simulations.</li>
-          <li>Implemented post-processing logic for simulation summary CSV files, velocity, kinematic pressure, shear rate, Reynolds number, tip speed, vessel capacity, and mixing scale.</li>
-          <li>Used ParaView pvserver, SSH tunneling, and client-server visualization for remote inspection of CFD results.</li>
-          <li>Developed an application interface for pre-processing, run monitoring, and post-processing visualization.</li>
-        </ul>
-
-        <div class="tag-row">
-          <span class="tag">OpenFOAM</span>
-          <span class="tag">AMI Method</span>
-          <span class="tag">CFD</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">Docker</span>
-          <span class="tag">Streamlit</span>
-          <span class="tag">ParaView pvserver</span>
-          <span class="tag">SSH Tunneling</span>
-          <span class="tag">Parallel Computing</span>
-          <span class="tag">Cloud/HPC</span>
         </div>
 
-        <h4>Simulation Result</h4>
+    </div>
+
+</section>
+
+<!-- ===================== CERTIFICATIONS ===================== -->
+
+<section id="certifications">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="eyebrow">Professional Development</div>
+                <h2>Credentials and Achievements</h2>
+            </div>
+
+        </div>
+
+        <div class="two-column">
+
+            <article class="card">
+
+                <h3>Technical Certifications</h3>
+
+                <a class="certificate-link"
+                   href="Certificates/FEM1.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Finite Element Analysis: Mesh Convergence
+                    <span>↗</span>
+                </a>
+
+                <a class="certificate-link"
+                   href="Certificates/FEM2.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Linear and Nonlinear FEM
+                    <span>↗</span>
+                </a>
+
+                <a class="certificate-link"
+                   href="Certificates/QCAD.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    QCAD Certification
+                    <span>↗</span>
+                </a>
+
+                <a class="certificate-link"
+                   href="Certificates/solid%20edge.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Solid Edge Certification
+                    <span>↗</span>
+                </a>
+
+                <p>Python Programming · May 2023</p>
+
+                <p>Automation in Robotics Control · April 2021</p>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Workshops and Recognition</h3>
+
+                <ul>
+
+                    <li>
+                        FEniCS Workshop — IIT Madras and
+                        Vanderbilt University, July 2023.
+                    </li>
+
+                    <li>
+                        Computational Fluid Mechanics:
+                        Airflow around a spoiler.
+                    </li>
+
+                    <li>
+                        CFD simulation through a centrifugal pump.
+                    </li>
+
+                    <li>
+                        First Prize at MEDHA-19:
+                        Portable agricultural backpack water sprayer.
+                    </li>
+
+                    <li>
+                        Appreciation certificates in national-level
+                        technical quizzes covering strength of materials,
+                        engineering drawing, industrial robotics,
+                        mechanics, probability and statistics.
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="contact-card">
+
+            <div>
+
+                <div class="eyebrow">Professional Opportunities</div>
+
+                <h2>Let's solve an engineering problem.</h2>
+
+                <p>
+                    Interested in computational mechanics, structural analysis,
+                    CAE, finite element analysis, multiphysics simulation,
+                    engineering research and simulation software development.
+                </p>
+
+                <div class="button-row">
+
+                    <a class="btn" href="mailto:aayusingh05@gmail.com">
+                        Send Email
+                    </a>
+
+                    <a class="btn secondary"
+                       href="Himalaya-Resume.pdf"
+                       target="_blank"
+                       rel="noopener">
+                        Download Résumé
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="contact-links">
+
+                <a href="mailto:aayusingh05@gmail.com">
+                    <small>Email</small>
+                    aayusingh05@gmail.com
+                </a>
+
+                <a href="tel:+919618142923">
+                    <small>Phone</small>
+                    +91 9618142923
+                </a>
+
+                <a href="https://www.linkedin.com/in/himalaya-singh-b29a07236"
+                   target="_blank"
+                   rel="noopener">
+                    <small>LinkedIn</small>
+                    Himalaya Singh ↗
+                </a>
+
+                <a href="https://github.com/me22m817"
+                   target="_blank"
+                   rel="noopener">
+                    <small>GitHub</small>
+                    me22m817 ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="container">
+
+    <span>
+        © <span id="year"></span> Himalaya Singh · Engineering Portfolio
+    </span>
+
+    <a href="#top">Back to Top ↑</a>
+
+</footer>
+
+<!-- ===================== IMAGE VIEWER ===================== -->
+
+<dialog id="imageViewer" aria-label="Project image viewer">
+
+    <div class="viewer-header">
+
+        <span id="viewerCaption"></span>
+
+        <button class="icon-button" id="closeViewer"
+                aria-label="Close image viewer">×</button>
+
+    </div>
+
+    <img id="viewerImage" alt="Enlarged engineering project">
+
+</dialog>
+
+<script>
+
+/* ===================== PROJECT DATABASE ===================== */
+
+const projects = [
+
+    {
+        id: "mcc101",
+        featured: true,
+        category: ["fea", "research"],
+        status: "R&D · Manuscript in Preparation",
+        title: "Nonlinear Powder Compaction and Tablet Breaking Force Prediction",
+        description:
+            "A nonlinear FEniCSx finite element framework for powder " +
+            "compaction, densification, unloading, elastic recovery and " +
+            "estimation of diametral tablet breaking force.",
+
+        technologies: [
+            "FEniCSx",
+            "Drucker–Prager Cap",
+            "Ryshkewitch–Duckworth",
+            "Gmsh",
+            "MPI",
+            "Python"
+        ],
+
+        workflow: [
+            "Material Model",
+            "Compaction",
+            "Unloading & Release",
+            "Strength Estimation"
+        ],
+
+        loads: true,
+
+        methods: [
+            "Implemented pressure-dependent Drucker–Prager Cap plasticity.",
+            "Developed relative-density evolution, porosity and elastic recovery calculations.",
+            "Modelled loading, unloading and die-release stages for MCC101.",
+            "Compared numerical predictions with experimental density, thickness and breaking force.",
+            "Investigated compaction forces of 5, 10, 15 and 20 kN.",
+            "Performed mesh convergence and sensitivity investigations for cap eccentricity, friction angle and die-wall friction.",
+            "Implemented calibration, adaptive stepping and numerical convergence monitoring.",
+            "Investigated strength–porosity fitting with explicit treatment of extrapolated estimates.",
+            "Future extension to powder blends requires formulation-specific material characterization."
+        ],
+
+        outcome:
+            "A reproducible computational framework for nonlinear powder " +
+            "compaction and breaking force estimation. Additional verification, " +
+            "instrument uncertainty assessment, stress-ratio sensitivity and " +
+            "independent predictive validation remain ongoing.",
+
+        images: []
+    },
+
+    {
+        id: "cfd-openfoam",
+        featured: true,
+        category: ["cfd", "software"],
+        status: "R&D · Simulation Application Engineering",
+        title: "Rotating Machinery CFD and Engineering Simulation Platform",
+
+        description:
+            "Development of an engineering simulation application using " +
+            "OpenFOAM, Python, FastAPI, Docker, Streamlit and remote ParaView visualization.",
+
+        technologies: [
+            "OpenFOAM", "CFD", "AMI", "FastAPI",
+            "Docker", "Streamlit", "ParaView", "HPC"
+        ],
+
+        workflow: [
+            "User Input",
+            "Case Generation",
+            "Parallel Solver",
+            "Post-processing"
+        ],
+
+        methods: [
+            "Developed transient stirred-tank CFD simulations using rotating mesh and AMI interfaces.",
+            "Extended simulation workflows with species transport and reaction kinetics.",
+            "Designed reusable case-generation and run-management systems.",
+            "Integrated FastAPI backend and Docker-based solver environment.",
+            "Supported serial and parallel computational workflows.",
+            "Automated extraction of flow, pressure, shear-rate and mixing indicators.",
+            "Used ParaView pvserver and SSH tunnelling for remote visualization.",
+            "Explored physics-informed neural network and ML integration."
+        ],
+
+        outcome:
+            "An integrated CFD workflow connecting physics-based simulation, " +
+            "application development, computational infrastructure and result visualization.",
+
+        images: [
+            ["Project6/A1.png", "OpenFOAM CFD simulation result"]
+        ]
+    },
+
+    {
+        id: "battery",
+        category: ["fea", "research"],
+        status: "M.Tech Research · IIT Madras",
+        title: "Microstructure and Stress–Diffusion Interactions in Li-ion Battery Electrodes",
+
+        description:
+            "Multiphysics finite element modelling of mechanical stress " +
+            "and concentration evolution during lithiation and delithiation.",
+
+        technologies: [
+            "FEniCS", "FEM", "Gmsh", "ParaView",
+            "Diffusion", "Solid Mechanics"
+        ],
+
+        workflow: [
+            "Microstructure",
+            "Diffusion Model",
+            "Mechanical Coupling",
+            "Stress Analysis"
+        ],
+
+        methods: [
+            "Developed coupled mechanical and diffusion models for polycrystalline electrode microstructures.",
+            "Investigated grain radius, grain-boundary thickness and orientation.",
+            "Studied the effect of partial molar volume on von Mises stress.",
+            "Analysed time-dependent concentration gradients and stress localization.",
+            "Compared stress evolution for varying microstructural configurations."
+        ],
+
+        outcome:
+            "The investigated configurations demonstrated the role of grain " +
+            "size and concentration gradients in stress localization and " +
+            "microstructural mechanical response.",
+
+        images: [
+            ["Project1/Flowchart.png", "Computational methodology"],
+            ["Project1/Mico.png", "Polycrystalline microstructure"],
+            ["Project1/Simu.png", "Lithium concentration fields"],
+            ["Project1/Grpahs.png", "Time-dependent stress behaviour"],
+            ["Project1/Grpahs1.png", "Grain-size stress comparison"]
+        ]
+    },
+
+    {
+        id: "fbg",
+        category: ["process", "research"],
+        status: "R&D · Mathematical Process Modelling",
+        title: "Aqueous and Non-aqueous Fluid Bed Granulation",
+
+        description:
+            "Mathematical modelling of pharmaceutical granulation, spraying " +
+            "and drying through coupled heat and mass transfer formulations.",
+
+        technologies: [
+            "Heat Transfer",
+            "Mass Transfer",
+            "GAB Isotherm",
+            "LOD",
+            "Python",
+            "Mathematical Modelling"
+        ],
+
+        workflow: [
+            "Spraying",
+            "Evaporation",
+            "Drying",
+            "LOD & Bed Temperature"
+        ],
+
+        methods: [
+            "Developed a separate spraying and post-spray drying mathematical model.",
+            "Implemented temperature-dependent GAB sorption formulations for aqueous systems.",
+            "Developed mass and energy balance frameworks for non-aqueous single-solvent systems.",
+            "Extended the formulation to mixed-solvent granulation through component-specific balances.",
+            "Investigated evaporation efficiency and laboratory-to-industrial scale-up.",
+            "Developed calculation approaches using available initial and final LOD measurements.",
+            "Explored ML-based forecasting of fluid-bed granulation outcomes."
+        ],
+
+        outcome:
+            "A structured modelling framework for aqueous, single-solvent " +
+            "and mixed-solvent fluid-bed granulation. Formulation-specific " +
+            "parameters and predictive performance require experimental validation.",
+
+        images: []
+    },
+
+    {
+        id: "fracture",
+        category: ["fea", "research"],
+        status: "R&D · Computational Fracture Mechanics",
+        title: "Compression Testing and Phase-field Fracture of Compacted Solids",
+
+        description:
+            "Investigation of nonlinear plastic deformation, fracture " +
+            "initiation and damage evolution during solid compression.",
+
+        technologies: [
+            "FEM", "Phase-field Fracture",
+            "Plasticity", "FEniCSx", "Docker"
+        ],
+
+        workflow: [
+            "Geometry",
+            "Plastic Deformation",
+            "Damage Evolution",
+            "Force Response"
+        ],
+
+        methods: [
+            "Investigated pressure-dependent plasticity for compacted solids.",
+            "Explored phase-field fracture for crack initiation and damage evolution.",
+            "Investigated particle packing, convex tablet geometry and finite element meshing.",
+            "Compared computational force-response behaviour with experimental observations.",
+            "Used containerized computational workflows for numerical studies."
+        ],
+
+        outcome:
+            "Development of computational fracture-modelling capabilities " +
+            "as a separate investigation from the strength–porosity estimator.",
+
+        images: [
+            ["Project2/50K_mesh.png", "Particle-packing and mesh configuration"],
+            ["Project2/TabletConvex.png", "Convex tablet configuration"]
+        ]
+    },
+
+    {
+        id: "clutch",
+        category: ["fea", "design"],
+        status: "M.Tech · Mechanical Transmission System",
+        title: "Design and Analysis of Hayabusa 1340 Clutch",
+
+        description:
+            "Mechanical component design, assembly and structural–thermal " +
+            "analysis of a motorcycle clutch transmission system.",
+
+        technologies: [
+            "Creo", "ANSYS", "CAD",
+            "Structural FEA", "Thermal Analysis"
+        ],
+
+        workflow: [
+            "Design Calculation",
+            "CAD",
+            "FEA",
+            "Design Iteration"
+        ],
+
+        methods: [
+            "Performed engineering calculations for mechanical transmission components.",
+            "Designed clutch components and assemblies using Creo.",
+            "Evaluated stress, deformation and thermal effects in ANSYS.",
+            "Investigated design configurations and durability considerations."
+        ],
+
+        outcome:
+            "An integrated mechanical design and finite element analysis " +
+            "workflow for a clutch assembly.",
+
+        images: [
+            ["Project4/1.png", "Clutch assembly"],
+            ["Project4/2.png", "Clutch components"],
+            ["Project4/3.png", "Mechanical component details"],
+            ["Project4/4.png", "Assembly configuration"],
+            ["Project4/5.png", "Structural analysis"],
+            ["Project4/6.png", "Thermo-mechanical analysis"],
+            ["Project4/7.png", "Design investigation"],
+            ["Project4/8.png", "Final design configuration"]
+        ]
+    },
+
+    {
+        id: "gearbox",
+        category: ["design", "fea"],
+        status: "M.Tech · HPC Laboratory",
+        title: "Worm Gearbox Design for Crane Main Hoist",
+
+        description:
+            "Mechanical design and structural assessment of a worm gearbox " +
+            "for uniform shock-loading conditions.",
+
+        technologies: [
+            "Creo", "Fusion 360", "ANSYS",
+            "Mechanical Design", "Stress Analysis"
+        ],
+
+        workflow: [
+            "Load Calculations",
+            "CAD Assembly",
+            "Meshing",
+            "Structural & Thermal FEA"
+        ],
+
+        methods: [
+            "Used free-body diagrams and engineering hand calculations to establish loading conditions.",
+            "Designed mechanical components and gearbox assemblies.",
+            "Investigated housing deformation and von Mises stress.",
+            "Performed structural and thermal finite element assessment."
+        ],
+
+        outcome:
+            "Mechanical design and computational assessment of the " +
+            "crane main-hoist gearbox configuration.",
+
+        images: [
+            ["Project5/Casing.jpg", "Worm gearbox casing"],
+            ["Project5/Meshing%20of%20house.jpg", "Housing mesh"],
+            ["Project5/Sliced%20model.jpg", "Sectioned gearbox model"],
+            ["Project5/von%20mises%20stress.jpg", "Von Mises stress"],
+            ["Project5/Deformation%20of%20housing.png", "Housing deformation"]
+        ]
+    },
+
+    {
+        id: "film-cooling",
+        category: ["cfd", "research"],
+        status: "Published Research · July 2021",
+        title: "Gas Turbine Blade Film Cooling",
+
+        description:
+            "Computational study of heat-transfer behaviour and cooling " +
+            "performance in a gas turbine blade.",
+
+        technologies: [
+            "CFD", "ANSYS", "Heat Transfer",
+            "Thermal Analysis", "Film Cooling"
+        ],
+
+        workflow: [
+            "Blade Geometry",
+            "Cooling Configuration",
+            "CFD & Thermal Analysis",
+            "Performance Assessment"
+        ],
+
+        methods: [
+            "Investigated thermal behaviour of gas turbine blade cooling.",
+            "Performed academic CFD and heat-transfer simulations.",
+            "Studied temperature distribution and cooling performance.",
+            "Published the associated academic journal paper in IJMTST."
+        ],
+
+        outcome:
+            "Published academic research in gas turbine blade " +
+            "thermal analysis and film cooling.",
+
+        images: [
+            ["Journal/Himalaya%20Singh.jpeg", "Publication certificate"]
+        ],
+
+        link: [
+            "Journal/JOURNAL%20PAPER.pdf",
+            "Read Journal Paper"
+        ]
+    },
+
+    {
+        id: "forearm",
+        category: ["design"],
+        status: "B.Tech · Design and Fabrication",
+        title: "Forearm Machine with Electrical Power Generation",
+
+        description:
+            "Mechanical design and fabrication of an energy-harvesting " +
+            "concept incorporating electromagnetic power generation.",
+
+        technologies: [
+            "Mechanical Design",
+            "Fabrication",
+            "Energy Harvesting",
+            "Electromagnetic Generation"
+        ],
+
+        workflow: [
+            "Concept",
+            "Mechanism Design",
+            "Fabrication",
+            "Performance Study"
+        ],
+
+        methods: [
+            "Explored a mechanical mechanism for electrical power generation.",
+            "Investigated the integration of electromagnetic principles.",
+            "Combined mechanical design, simulation and fabrication."
+        ],
+
+        outcome:
+            "Academic design and fabrication project investigating " +
+            "mechanical energy-harvesting feasibility.",
+
+        images: []
+    },
+
+    {
+        id: "ai-book",
+        category: ["ai", "research", "software"],
+        status: "Independent Technical Study · Ongoing",
+        title: "From Geometry to Agentic AI",
+
+        description:
+            "A comprehensive mathematics-first technical study resource " +
+            "covering artificial intelligence, machine learning, " +
+            "scientific computing and autonomous AI systems.",
+
+        technologies: [
+            "Mathematics",
+            "Machine Learning",
+            "Deep Learning",
+            "Transformers",
+            "PINNs",
+            "Agentic AI"
+        ],
+
+        workflow: [
+            "Mathematical Foundations",
+            "Learning Algorithms",
+            "Modern AI",
+            "Scientific Applications"
+        ],
+
+        methods: [
+            "Mathematical foundations: geometry, linear algebra, probability, calculus and optimization.",
+            "Machine learning and deep learning algorithms.",
+            "Neural networks, attention, transformers and modern language models.",
+            "Numerical methods and scientific machine learning.",
+            "Physics-informed neural network concepts and engineering applications.",
+            "Agentic AI systems, tool use and computational workflows.",
+            "Worked numerical examples, derivations and technical exercises."
+        ],
+
+        outcome:
+            "A comprehensive 538-page version 0.6 PDF study draft " +
+            "as of December 2026, with continued development planned.",
+
+        images: []
+    }
+
+];
+
+/* ===================== SKILLS DATABASE ===================== */
+
+const skills = [
+
+    {
+        title: "Computational Mechanics and FEA",
+        description:
+            "Linear and nonlinear structural analysis, static and dynamic " +
+            "analysis, solid mechanics, modal analysis, stress analysis, " +
+            "fracture mechanics and material constitutive modelling.",
+        tools: [
+            "ANSYS", "FEniCS", "FEniCSx",
+            "SfePy", "FEM", "Plasticity", "Phase-field Fracture"
+        ]
+    },
+
+    {
+        title: "CFD and Multiphysics",
+        description:
+            "Transient and steady flow, rotating machinery, mixing, " +
+            "species transport, reaction kinetics and one-way or two-way coupling.",
+        tools: [
+            "OpenFOAM", "AMI", "CFD",
+            "Heat Transfer", "Thermo-mechanical Coupling"
+        ]
+    },
+
+    {
+        title: "Constitutive and Process Modelling",
+        description:
+            "Powder compaction, pressure-dependent plasticity, " +
+            "material calibration, densification, moisture sorption " +
+            "and coupled heat and mass transfer.",
+        tools: [
+            "Drucker–Prager Cap",
+            "Ryshkewitch–Duckworth",
+            "GAB",
+            "LOD"
+        ]
+    },
+
+    {
+        title: "Engineering Software Development",
+        description:
+            "Backend development, REST APIs, parameterized solver execution, " +
+            "simulation automation, numerical processing and visualization.",
+        tools: [
+            "Python", "FastAPI", "Streamlit",
+            "NumPy", "SciPy", "Bash"
+        ]
+    },
+
+    {
+        title: "HPC and Parallel Computing",
+        description:
+            "Containerized simulations, MPI workflows, remote computation, " +
+            "server-based visualization and reproducible environments.",
+        tools: [
+            "MPI", "Docker", "Docker Compose",
+            "Linux", "SSH", "ParaView pvserver", "Git"
+        ]
+    },
+
+    {
+        title: "Meshing and Scientific Visualization",
+        description:
+            "Geometry generation, mesh refinement, mesh convergence, " +
+            "field visualization, numerical extraction and post-processing.",
+        tools: [
+            "Gmsh", "ANSYS Meshing", "meshio",
+            "XDMF", "ParaView", "PyVista"
+        ]
+    },
+
+    {
+        title: "Mechanical Design and CAD",
+        description:
+            "Mechanical component design, structural assessment, engineering " +
+            "calculations, assemblies and technical documentation.",
+        tools: [
+            "Creo", "Fusion 360", "Solid Edge",
+            "AutoCAD", "Mechanical Transmission"
+        ]
+    },
+
+    {
+        title: "Scientific AI and Machine Learning",
+        description:
+            "Exploration of data-driven and physics-informed approaches " +
+            "to engineering simulation, mathematical modelling and forecasting.",
+        tools: [
+            "Machine Learning", "Deep Learning",
+            "PINNs", "Neural Networks", "Agentic AI"
+        ]
+    },
+
+    {
+        title: "Verification and Engineering Research",
+        description:
+            "Experimental comparisons, parameter sensitivity, calibration, " +
+            "mesh independence, convergence monitoring, technical reporting " +
+            "and reproducible computational research.",
+        tools: [
+            "Sensitivity Analysis", "Mesh Convergence",
+            "MAE", "RMSE", "Uncertainty", "LaTeX"
+        ]
+    }
+
+];
+
+/* ===================== JOURNEY IMAGE DATABASE ===================== */
+
+const journeyImages = [
+
+    ["Images/Degree.jpeg", "Degree Ceremony"],
+
+    ["Images/DegreeIITM.jpeg", "IIT Madras Graduation"],
+
+    ["Images/FEniCSX.jpeg", "FEniCSx Simulation Workshop"],
+
+    ["Images/FEniCSXP.jpeg", "Computational Research"],
+
+    ["Images/IITM%20GE%20Meeting.jpeg", "IIT Madras Academic Meeting"],
+
+    ["Images/IITM%20last%20day.jpeg", "IIT Madras Memories"],
+
+    ["Images/Meeting.jpeg", "Professional Research Discussion"]
+
+];
+
+/* ===================== HTML RENDERING ===================== */
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+
+    }[character]));
+
+}
+
+function createGallery(images) {
+
+    if (!images.length) return "";
+
+    return `
+
         <div class="gallery">
-          <figure>
-            <img src="Project6/A1.png" alt="CFD concentration profile result">
-            <figcaption> Velocity profile result from the CFD simulation.</figcaption>
-          </figure>
+
+            ${images.map(image => `
+
+                <figure>
+
+                    <button type="button"
+                            class="gallery-button"
+                            data-image="${escapeHTML(image[0])}"
+                            data-caption="${escapeHTML(image[1])}"
+                            aria-label="Enlarge ${escapeHTML(image[1])}">
+
+                        <img src="${escapeHTML(image[0])}"
+                             alt="${escapeHTML(image[1])}"
+                             loading="lazy"
+                             onerror="this.closest('figure').hidden=true;">
+
+                    </button>
+
+                    <figcaption>
+                        ${escapeHTML(image[1])}
+                    </figcaption>
+
+                </figure>
+
+            `).join("")}
+
         </div>
 
-        <div class="note">
-          Complete modelling, simulation to app deployment with integration of PiNNS/ML model.
-        </div>
-      </div>
+    `;
 
-      <div class="project-card">
-        <h3>Role of Microstructure on Stress Diffusion Interactions in Li Ion Battery Electrode</h3>
+}
 
-        <p class="project-desc">
-          Simulated stress diffusion coupling during lithiation and delithiation using multiphysics FEM, and analysed the effects
-          of grain size, boundary thickness, and orientation on stress evolution and failure mechanisms.
-        </p>
+function createProject(project) {
 
-        <ul>
-          <li>Studied microstructural influence on stress localisation using grain size, grain boundary thickness, and orientation parameters.</li>
-          <li>Analysed von Mises stress response under varying partial molar volume (ω) and diffusion-driven gradients.</li>
-          <li>Investigated high-frequency time-dependent boundary conditions and their impact on concentration gradients and stress build-up.</li>
-        </ul>
+    return `
 
-        <p class="project-desc">
-          <strong>Conclusion:</strong> Smaller grain sizes reduce von Mises stress and stress localization due to lower gradients and better strain accommodation,
-          while larger grains show higher stresses. Von Mises stress generally increases with partial molar volume (ω),
-          though localized reductions may occur, and high frequency time dependent boundary conditions induce high stresses due to steep concentration gradients.
-        </p>
+        <article
+            class="project-card ${project.featured ? "featured" : ""}"
+            id="${escapeHTML(project.id)}"
+            data-category="${escapeHTML(project.category.join(" "))}">
 
-        <div class="gallery">
-          <figure>
-            <img src="Project1/Flowchart.png" alt="Methodology workflow">
-            <figcaption>Methodology workflow: Gmsh mesh → FEniCS multiphysics → ParaView results.</figcaption>
-          </figure>
+            <div class="project-status">
 
-          <figure>
-            <img src="Project1/Mico.png" alt="Microstructure and mesh selection">
-            <figcaption>Polycrystalline microstructure with grains and grain boundaries; triangular mesh selection.</figcaption>
-          </figure>
+                ● ${escapeHTML(project.status)}
 
-          <figure>
-            <img src="Project1/Simu.png" alt="Li-ion diffusion concentration fields">
-            <figcaption>Li-ion diffusion concentration fields for grain radii R = 20 μm, 30 μm, 40 μm.</figcaption>
-          </figure>
+            </div>
 
-          <figure>
-            <img src="Project1/Grpahs.png" alt="Inside grains time versus von Mises stress">
-            <figcaption>Inside grains: time vs von Mises stress at multiple probe points for different ω values.</figcaption>
-          </figure>
+            <h3>${escapeHTML(project.title)}</h3>
 
-          <figure>
-            <img src="Project1/Grpahs1.png" alt="Comparison of von Mises stress for different radii">
-            <figcaption>Comparison of von Mises stress vs time at different time intervals for R = 20 μm, 30 μm, 40 μm.</figcaption>
-          </figure>
-        </div>
-      </div>
+            <p class="project-description">
+                ${escapeHTML(project.description)}
+            </p>
 
-      <div class="project-card">
-        <h3>Compression Testing of Compacted Solids Using Finite Element Analysis</h3>
+            ${project.loads ? `
 
-        <p class="project-desc">
-          Developed a coupled Drucker Prager plasticity and phase field fracture FEM model for tablets and validated crack initiation and force exerted on solid.
-        </p>
+                <div class="study-panel">
 
-        <ul>
-          <li>Implemented Drucker Prager plasticity to capture densification and irreversible deformation during compaction.</li>
-          <li>Coupled phase-field fracture to detect crack initiation and damage evolution under compression loading.</li>
-          <li>Compared predicted force response and hardness evolution with experimental axial hardness measurements.</li>
-          <li><strong>Experimental tools used:</strong> Smart Press and Rheometer.</li>
-          <li><strong>Compute workflow:</strong> Docker-based setup with cloud-ready simulation workflow.</li>
-        </ul>
+                    <p>Compaction force levels investigated</p>
 
-        <div class="gallery">
-          <figure>
-            <img src="Project2/50K_mesh.png" alt="Particle packing mesh">
-            <figcaption>Particle packing with 1 lakh particles for 3D FEM powder compaction simulation.</figcaption>
-          </figure>
+                    <div class="load-grid">
 
-          <figure>
-            <img src="Project2/TabletConvex.png" alt="Convex tablet result">
-            <figcaption>Convex tablet configuration and response.</figcaption>
-          </figure>
-          
-        </div>
-      </div>
+                        <span>5 kN</span>
+                        <span>10 kN</span>
+                        <span>15 kN</span>
+                        <span>20 kN</span>
 
-      <div class="project-card">
-        <h3>Mathematical Modelling of Fluid Bed Granulation Process to Enhance Machine Performance</h3>
+                    </div>
 
-        <p class="project-desc">
-          Developed a mathematical two phase spraying drying model using temperature dependent GAB isotherms and heat transfer formulations.
-        </p>
+                </div>
 
-        <ul>
-          <li>Separated binder spraying and post-spray drying behaviour.</li>
-          <li>Implemented temperature dependent GAB isotherms.</li>
-          <li>Modelled heat transfer and evaporation for realistic LOD trends.</li>
-          <li><strong>Analytical instruments used:</strong> DVS, DSC, BET.</li>
-          <li><strong>ML deployment:</strong> ML-based forecasting of FBG simulation results.</li>
-        </ul>
+            ` : ""}
 
-        <div class="gallery">
-        </div>
-      </div>
+            ${project.images.length ? `
 
-      <div class="project-card">
-        <h3>Design and Analysis of Clutch of Hayabusa Model 1340</h3>
+                <img class="preview-image"
+                     src="${escapeHTML(project.images[0][0])}"
+                     alt="${escapeHTML(project.images[0][1])}"
+                     loading="lazy"
+                     onerror="this.hidden=true;">
 
-        <p class="project-desc">
-          Designed clutch components in Creo and performed FEA in ANSYS to evaluate stress, thermal effects, and deformation.
-        </p>
+            ` : ""}
 
-        <ul>
-          <li>Creo-based modelling and assembly.</li>
-          <li>Structural and thermal FEA in ANSYS.</li>
-          <li>Design optimisation for durability.</li>
-        </ul>
+            <div class="workflow">
 
-        <div class="gallery">
-          <figure><img src="Project4/1.png" alt=""><figcaption>Clutch assembly overview.</figcaption></figure>
-          <figure><img src="Project4/2.png" alt=""><figcaption>Designed clutch components.</figcaption></figure>
-          <figure><img src="Project4/3.png" alt=""><figcaption>Component details.</figcaption></figure>
-          <figure><img src="Project4/4.png" alt=""><figcaption>Assembly view.</figcaption></figure>
-          <figure><img src="Project4/5.png" alt=""><figcaption>Structural analysis.</figcaption></figure>
-          <figure><img src="Project4/6.png" alt=""><figcaption>Thermo-mechanical analysis.</figcaption></figure>
-          <figure><img src="Project4/7.png" alt=""><figcaption>Design iterations.</figcaption></figure>
-          <figure><img src="Project4/8.png" alt=""><figcaption>Final validated design.</figcaption></figure>
-        </div>
-      </div>
+                ${project.workflow.map(step => `
+                    <span>${escapeHTML(step)}</span>
+                `).join("")}
 
-      <div class="project-card">
-        <h3>Design of Worm Gearbox Crane Main Hoist for Uniform Shock Loads</h3>
+            </div>
 
-        <p class="project-desc">
-          Designed and analysed a worm gearbox in Creo and Fusion 360 with structural and thermal validation in ANSYS.
-        </p>
+            <div class="tags">
 
-        <ul>
-          <li>Gearbox modelling and assembly.</li>
-          <li>Structural analysis for shock loads.</li>
-          <li>Thermal performance evaluation.</li>
-        </ul>
+                ${project.technologies.map(tool => `
+                    <span class="tag">${escapeHTML(tool)}</span>
+                `).join("")}
 
-        <div class="gallery">
-          <figure><img src="Project5/Casing.jpg" alt=""><figcaption>Gearbox casing.</figcaption></figure>
-          <figure><img src="Project5/Meshing%20of%20house.jpg" alt=""><figcaption>Meshing of housing.</figcaption></figure>
-          <figure><img src="Project5/Sliced%20model.jpg" alt=""><figcaption>Sliced model inspection.</figcaption></figure>
-          <figure><img src="Project5/von%20mises%20stress.jpg" alt=""><figcaption>Von Mises stress.</figcaption></figure>
-          <figure><img src="Project5/Deformation%20of%20housing.png" alt=""><figcaption>Deformation results.</figcaption></figure>
-        </div>
-      </div>
+            </div>
 
-    </section>
+            <details>
 
+                <summary>Explore Complete Case Study</summary>
 
-    <section id="journey">
-      <h2>Academic Journey & Professional Moments</h2>
-      <div class="project-card journey-card">
-        <div class="journey-hero">
-          <div class="journey-eyebrow">Visual Reel</div>
-          <h3>IIT Madras Degree, Seminars, Research Discussions and Simulation Work</h3>
-          <p>
-            This section highlighting academic milestones, IIT Madras moments, FEniCSx simulation workshop,
-            seminar participation, project meetings, and professional growth. 
-          </p>
-        </div>
+                <h4>Engineering Methodology</h4>
 
-        <div class="reel-shell" aria-label="Academic and professional visual reel">
-          <div class="reel-track">
-            <div class="reel-card"><img src="Images/Degree.jpeg" alt="Degree moment"><span>Degree Moment</span></div>
-            <div class="reel-card"><img src="Images/DegreeIITM.jpeg" alt="IIT Madras degree moment"><span>IIT Madras Degree</span></div>
-            <div class="reel-card"><img src="Images/FEniCSX.jpeg" alt="FEniCSx simulation work"><span>FEniCSx Simulation Work</span></div>
-            <div class="reel-card"><img src="Images/FEniCSXP.jpeg" alt="FEniCSx project result"><span>FEniCSx Project Progress</span></div>
-            <div class="reel-card"><img src="Images/IITM%20GE%20Meeting.jpeg" alt="IITM GE moment"><span>IITM Academic Moment</span></div>
-            <div class="reel-card"><img src="Images/IITM%20last%20day.jpeg" alt="IITM last day"><span>IITM Last Day</span></div>
-            <div class="reel-card"><img src="Images/Meeting.jpeg" alt="Project meeting"><span>Research / Project Meeting</span></div>
+                <ul>
 
-            <div class="reel-card"><img src="Images/Degree.jpeg" alt="Degree moment"><span>Degree Moment</span></div>
-            <div class="reel-card"><img src="Images/DegreeIITM.jpeg" alt="IIT Madras degree moment"><span>IIT Madras Degree</span></div>
-            <div class="reel-card"><img src="Images/FEniCSX.jpeg" alt="FEniCSx simulation work"><span>FEniCSx Simulation Work</span></div>
-            <div class="reel-card"><img src="Images/FEniCSXP.jpeg" alt="FEniCSx project result"><span>FEniCSx Project Progress</span></div>
-            <div class="reel-card"><img src="Images/IITM%20GE%20Meeting.jpeg" alt="IITM GE moment"><span>IITM Academic Moment</span></div>
-            <div class="reel-card"><img src="Images/IITM%20last%20day.jpeg" alt="IITM last day"><span>IITM Last Day</span></div>
-            <div class="reel-card"><img src="Images/Meeting.jpeg" alt="Project meeting"><span>Research / Project Meeting</span></div>
-          </div>
-        </div>
+                    ${project.methods.map(method => `
+                        <li>${escapeHTML(method)}</li>
+                    `).join("")}
 
-        <div class="journey-grid">
-          <div class="journey-chip"><strong>Academic Milestone</strong>M.Tech degree journey and IIT Madras learning experience.</div>
-          <div class="journey-chip"><strong>Research & Simulation</strong>FEniCSx/FEM-based computational modelling and project progress.</div>
-          <div class="journey-chip"><strong>Professional Exposure</strong>Seminars, discussions, meetings, and collaborative engineering work.</div>
-        </div>
-      </div>
-    </section>
+                </ul>
 
+                <h4>Research and Engineering Outcome</h4>
 
-    <section id="certifications">
-      <h2>Certifications</h2>
-      <div class="project-card">
-        <ul>
-          <li><a class="btn" href="Certificates/FEM1.pdf" target="_blank" rel="noreferrer">FEM convergence & mesh independence</a></li>
-          <li><a class="btn" href="Certificates/FEM2.pdf" target="_blank" rel="noreferrer">Linear & nonlinear FEM</a></li>
-          <li><a class="btn" href="Certificates/QCAD.pdf" target="_blank" rel="noreferrer">QCAD</a></li>
-          <li><a class="btn" href="Certificates/solid%20edge.pdf" target="_blank" rel="noreferrer">Solid Edge</a></li>
-        </ul>
-      </div>
-    </section>
+                <p class="outcome">
 
-    <section id="journal">
-      <h2>Journal</h2>
-      <div class="project-card">
-        <div class="gallery">
-          <figure>
-            <img src="Journal/Himalaya%20Singh.jpeg" alt="Himalaya Singh">
-            <figcaption>Publication certificate</figcaption>
-          </figure>
-          <figure>
-            <img src="Project1/Flowchart.png" alt="Research workflow">
-            <figcaption>Research workflow (FEniCS).</figcaption>
-          </figure>
-        </div>
-        <div class="links-row">
-          <a class="btn primary" href="Journal/JOURNAL%20PAPER.pdf" target="_blank" rel="noreferrer">Open Journal Paper (PDF)</a>
-        </div>
-      </div>
-    </section>
+                    ${escapeHTML(project.outcome)}
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <div class="card">
-        <div class="contact-grid">
-          <div class="contact-item">
-            <strong>Email:</strong><br>
-            <a href="mailto:aayusingh05@gmail.com">aayusingh05@gmail.com</a>
-          </div>
-          <div class="contact-item">
-            <strong>Phone:</strong><br>
-            <a href="tel:+919618142923">+91 9618142923</a>
-          </div>
-          <div class="contact-item">
-            <strong>LinkedIn:</strong><br>
-            <a href="https://www.linkedin.com/in/himalaya-singh-b29a07236" target="_blank" rel="noreferrer">
-              www.linkedin.com/in/himalaya-singh-b29a07236
-            </a>
-          </div>
-        </div>
+                </p>
 
-        <div class="links-row">
-          <a class="btn primary" href="Himalaya-Resume.pdf" target="_blank" rel="noreferrer">Download Resume (PDF)</a>
-        </div>
-      </div>
-    </section>
+                ${createGallery(project.images)}
 
-  </main>
+                ${project.link ? `
 
-  <footer>
-    © <span id="year"></span> Himalaya Singh
-  </footer>
+                    <a class="btn secondary"
+                       href="${escapeHTML(project.link[0])}"
+                       target="_blank"
+                       rel="noopener">
 
-  <script>
+                        ${escapeHTML(project.link[1])} ↗
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+                    </a>
 
-    const progressBar = document.querySelector(".scroll-progress");
-    const updateProgress = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      progressBar.style.width = progress + "%";
-    };
+                ` : ""}
 
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
+            </details>
 
-    const revealItems = document.querySelectorAll("section, .card, .project-card, .skill-box, figure");
-    revealItems.forEach((item) => item.classList.add("reveal"));
+        </article>
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
+    `;
+
+}
+
+/* ===================== RENDER PROJECTS ===================== */
+
+const projectGrid = document.getElementById("projectGrid");
+
+projectGrid.innerHTML = projects.map(createProject).join("");
+
+/* ===================== RENDER SKILLS ===================== */
+
+document.getElementById("skillsGrid").innerHTML =
+
+    skills.map(skill => `
+
+        <article class="card">
+
+            <h3>${escapeHTML(skill.title)}</h3>
+
+            <p>${escapeHTML(skill.description)}</p>
+
+            <div class="tags">
+
+                ${skill.tools.map(tool => `
+                    <span class="tag">${escapeHTML(tool)}</span>
+                `).join("")}
+
+            </div>
+
+        </article>
+
+    `).join("");
+
+/* ===================== RENDER JOURNEY ===================== */
+
+document.getElementById("journeyGallery").innerHTML =
+    createGallery(journeyImages);
+
+/* ===================== PROJECT SEARCH AND FILTERING ===================== */
+
+let activeCategory = "all";
+
+const filterButtons = document.querySelectorAll(".filter");
+
+const searchInput = document.getElementById("projectSearch");
+
+function filterProjects() {
+
+    const keyword = searchInput.value.trim().toLowerCase();
+
+    let visibleProjects = 0;
+
+    document.querySelectorAll(".project-card").forEach(card => {
+
+        const categories = card.dataset.category.split(" ");
+
+        const categoryMatches =
+            activeCategory === "all" ||
+            categories.includes(activeCategory);
+
+        const keywordMatches =
+            card.textContent.toLowerCase().includes(keyword);
+
+        const visible = categoryMatches && keywordMatches;
+
+        card.hidden = !visible;
+
+        if (visible) visibleProjects++;
+
+    });
+
+    document.getElementById("project-count").textContent =
+        `Showing ${visibleProjects} of ${projects.length} projects`;
+
+    document.getElementById("no-results").hidden =
+        visibleProjects !== 0;
+
+    filterButtons.forEach(button => {
+
+        const selected = button.dataset.filter === activeCategory;
+
+        button.classList.toggle("active", selected);
+
+        button.setAttribute("aria-pressed", String(selected));
+
+    });
+
+}
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        activeCategory = button.dataset.filter;
+
+        filterProjects();
+
+    });
+
+});
+
+searchInput.addEventListener("input", filterProjects);
+
+filterProjects();
+
+/* ===================== RESEARCH PROJECT LINKS ===================== */
+
+document.querySelectorAll("[data-project-link]").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        activeCategory = "all";
+
+        searchInput.value = "";
+
+        filterProjects();
+
+        const project = document.getElementById(link.dataset.projectLink);
+
+        if (project) {
+
+            project.querySelector("details").open = true;
+
         }
-      });
-    }, { threshold: 0.08 });
 
-    revealItems.forEach((item) => observer.observe(item));
+    });
 
-  </script>
+});
+
+/* ===================== DARK / LIGHT MODE ===================== */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+
+    document.documentElement.dataset.theme = theme;
+
+    themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    try {
+
+        localStorage.setItem("himalayaPortfolioTheme", theme);
+
+    } catch (error) {
+
+        // Theme still works when browser storage is unavailable.
+
+    }
+
+}
+
+try {
+
+    const savedTheme = localStorage.getItem("himalayaPortfolioTheme");
+
+    if (savedTheme === "dark" || savedTheme === "light") {
+
+        setTheme(savedTheme);
+
+    }
+
+} catch (error) {
+
+    // Continue with default dark theme.
+
+}
+
+themeToggle.addEventListener("click", () => {
+
+    setTheme(
+        document.documentElement.dataset.theme === "dark"
+        ? "light"
+        : "dark"
+    );
+
+});
+
+/* ===================== MOBILE NAVIGATION ===================== */
+
+const menuToggle = document.getElementById("menuToggle");
+
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+}
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", closeMenu);
+
+});
+
+/* ===================== IMAGE LIGHTBOX ===================== */
+
+const viewer = document.getElementById("imageViewer");
+
+const viewerImage = document.getElementById("viewerImage");
+
+document.addEventListener("click", event => {
+
+    const button = event.target.closest(".gallery-button");
+
+    if (!button) return;
+
+    viewerImage.src = button.dataset.image;
+
+    viewerImage.alt = button.dataset.caption;
+
+    document.getElementById("viewerCaption").textContent =
+        button.dataset.caption;
+
+    if (typeof viewer.showModal === "function") {
+
+        viewer.showModal();
+
+    } else {
+
+        window.open(button.dataset.image, "_blank", "noopener");
+
+    }
+
+});
+
+document.getElementById("closeViewer")
+    .addEventListener("click", () => viewer.close());
+
+viewer.addEventListener("click", event => {
+
+    if (event.target === viewer) viewer.close();
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") closeMenu();
+
+});
+
+/* ===================== SCROLL PROGRESS ===================== */
+
+function updateScrollProgress() {
+
+    const maximumScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress =
+        maximumScroll > 0
+        ? (window.scrollY / maximumScroll) * 100
+        : 0;
+
+    document.getElementById("progress").style.width =
+        progress + "%";
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateScrollProgress,
+    { passive: true }
+);
+
+window.addEventListener("resize", updateScrollProgress);
+
+updateScrollProgress();
+
+/* ===================== AUTOMATIC COPYRIGHT YEAR ===================== */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
