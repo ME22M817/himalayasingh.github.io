@@ -1011,7 +1011,7 @@ dialog img {
 }
 .book-feature {
     display: grid;
-    grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+    grid-template-columns: minmax(0,1fr);
     gap: 0;
     border: 1px solid var(--border);
     border-radius: 24px;
@@ -1020,10 +1020,11 @@ dialog img {
     box-shadow: var(--shadow);
 }
 .book-editorial {
-    padding: clamp(25px,4vw,54px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    padding: clamp(25px,4vw,48px);
+    display: grid;
+    grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr);
+    column-gap: clamp(25px,4vw,52px);
+    align-items: center;
     min-width: 0;
     background:
         linear-gradient(140deg, rgba(100,175,190,.08), transparent 55%),
@@ -1091,7 +1092,8 @@ dialog img {
 .reader {
     min-width: 0;
     background: var(--surface2);
-    border-left: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    border-left: 0;
     display: flex;
     flex-direction: column;
 }
@@ -1160,8 +1162,8 @@ dialog img {
 }
 .reader-stage {
     position: relative;
-    min-height: 490px;
-    height: min(680px, 70vh);
+    min-height: 500px;
+    height: min(850px, 76vh);
     overflow: auto;
     overscroll-behavior: contain;
     background: #273543;
@@ -1201,15 +1203,6 @@ dialog img {
     background: white;
     box-shadow: 0 5px 30px #121a23aa;
 }
-.reader-native {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 460px;
-    background: white;
-    border: 0;
-    border-radius: 5px;
-}
 .reader-footer {
     display: flex;
     flex-wrap: wrap;
@@ -1222,8 +1215,71 @@ dialog img {
     font-size: 12px;
     color: var(--muted);
 }
-.reader-footer a { color: var(--primary); font-weight: 700; }
-.reader-footer a:hover { text-decoration: underline; }
+
+.book-intro { min-width: 0; }
+.book-contents { min-width: 0; }
+.book-contents h3 { font-size: 16px; margin: 0 0 9px; letter-spacing: -.2px; }
+.book-topics li {
+    grid-template-columns: 1fr;
+    padding: 11px 0;
+    line-height: 1.55;
+}
+.reader-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px 12px;
+}
+.reader-progress-track {
+    position: relative;
+    height: 3px;
+    background: var(--border);
+    overflow: hidden;
+}
+.reader-progress-track span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width .2s ease;
+}
+.reader-focus-dialog {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: min(1500px, 99vw);
+    max-width: 99vw;
+    height: 96vh;
+    height: 96dvh;
+    max-height: 96vh;
+    max-height: 96dvh;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--text);
+}
+.reader-focus-dialog::backdrop { background: rgba(0,0,0,.87); }
+.reader-focus-dialog[open] { display: flex; flex-direction: column; }
+.reader-focus-dialog .reader { flex: 1; height: 100%; min-height: 0; border: 0; }
+.reader-focus-dialog .reader-stage { flex: 1 1 0; height: auto; min-height: 0; }
+.reader-focus-dialog .reader-placeholder { min-height: 0; }
+body.book-focus-open { overflow: hidden; }
+@media (max-width: 480px) {
+    .reader-focus-dialog {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        border: 0;
+        border-radius: 0;
+    }
+    .reader-header { padding: 12px 10px; }
+    .reader-control, .reader-page-input { min-height: 38px; }
+}
+
 .book-summary-card {
     background: linear-gradient(140deg, rgba(83,153,175,.11), transparent), var(--surface);
     border-top: 3px solid var(--accent);
@@ -1253,7 +1309,7 @@ dialog img {
 @media (max-width: 900px) {
     .book-feature { grid-template-columns: minmax(0,1fr); }
     .reader { border-left: 0; border-top: 1px solid var(--border); }
-    .book-editorial { padding: 28px; }
+    .book-editorial { padding: 28px; grid-template-columns: minmax(0,1fr); row-gap: 20px; }
     .reader-stage { min-height: 430px; height: min(640px, 75vh); }
     .reader-placeholder { min-height: 390px; }
 }
@@ -1265,7 +1321,6 @@ dialog img {
     .reader-toolbar { padding: 9px; }
     .reader-stage { min-height: 365px; height: 65vh; padding: 8px; }
     .reader-placeholder { min-height: 330px; }
-    .reader-native { min-height: 340px; }
     .reader-footer { padding: 10px; }
 }
 
@@ -1470,34 +1525,38 @@ dialog img {
     <div class="container">
         <div class="book-feature">
             <article class="book-editorial">
-                <div class="eyebrow">Technical book · Public PDF</div>
-                <h2 id="book-title">From Geometry <span>to Agentic AI</span></h2>
-                <p class="book-byline">A mathematics-first guide · Himalaya Singh</p>
-                <p class="book-description">
-                    A comprehensive learning resource connecting mathematical foundations
-                    with modern artificial intelligence, scientific computing and autonomous
-                    AI systems. Designed for engineers, scientists and independent learners
-                    who want to understand the theory and its practical implementation.
-                </p>
-                <ul class="book-topics" aria-label="Topics covered">
-                    <li><b>01</b><span><strong>Mathematical foundations</strong> — geometry, linear algebra, probability and optimization</span></li>
-                    <li><b>02</b><span><strong>Machine learning</strong> — classical algorithms, neural networks and deep learning</span></li>
-                    <li><b>03</b><span><strong>Modern AI</strong> — attention, transformers, language models and multimodal systems</span></li>
-                    <li><b>04</b><span><strong>Scientific &amp; agentic AI</strong> — physics-informed learning, autonomous systems and engineering applications</span></li>
-                </ul>
-                <div class="book-actions">
-                    <a class="btn" href="./From_Geometry_to_Agentic_AI.pdf"
-                       download="From_Geometry_to_Agentic_AI.pdf">Download full PDF ↓</a>
-                    <a class="btn secondary" href="./From_Geometry_to_Agentic_AI.pdf"
-                       target="_blank" rel="noopener">Open full book ↗</a>
+                <div class="book-intro">
+                    <div class="eyebrow">Technical book · Online reading</div>
+                    <h2 id="book-title">From Geometry <span>to Agentic AI</span></h2>
+                    <p class="book-byline">A mathematics-first guide · Himalaya Singh</p>
+                    <p class="book-description">
+                        A comprehensive learning resource connecting mathematical foundations
+                        with modern artificial intelligence, scientific computing and autonomous
+                        AI systems. Designed for engineers, scientists and independent learners
+                        who want to understand the theory and its practical implementation.
+                    </p>
+                    <div class="book-actions">
+                        <a class="btn" href="#book-reader">Read book online ↓</a>
+                    </div>
+                    <p class="book-meta">© 2026 Himalaya Singh · Free online reading for personal study.</p>
                 </div>
-                <p class="book-meta">Free to read and download · Living technical study edition.</p>
+                <div class="book-contents">
+                    <h3>Explore the book</h3>
+                    <ul class="book-topics" aria-label="Topics covered">
+                        <li><span><strong>Mathematical foundations</strong> — geometry, linear algebra, probability and optimization</span></li>
+                        <li><span><strong>Machine learning</strong> — classical algorithms, neural networks and deep learning</span></li>
+                        <li><span><strong>Modern AI</strong> — attention, transformers, language models and multimodal systems</span></li>
+                        <li><span><strong>Scientific &amp; agentic AI</strong> — physics-informed learning, autonomous systems and engineering applications</span></li>
+                    </ul>
+                </div>
             </article>
-
-            <div class="reader" id="book-reader" aria-label="Online PDF reader">
+            <div class="reader" id="book-reader" aria-label="Online book reader">
                 <div class="reader-header">
-                    <strong>Read online</strong>
-                    <span id="bookEditionInfo">PDF document</span>
+                    <strong>Online reading room</strong>
+                    <div class="reader-header-actions">
+                        <span id="bookEditionInfo">Living technical study edition</span>
+                        <button class="reader-control" id="bookFocus" type="button" aria-label="Enter focused reading mode" aria-expanded="false">⤢ Focus mode</button>
+                    </div>
                 </div>
                 <div class="reader-toolbar" id="bookToolbar" hidden>
                     <div class="reader-group" aria-label="Page navigation">
@@ -1515,32 +1574,32 @@ dialog img {
                         <button class="reader-control" id="bookFit" type="button" disabled>Fit width</button>
                     </div>
                 </div>
-                <div class="reader-status" id="bookStatus" role="status" aria-live="polite">The document preview loads when you reach this section.</div>
-                <div class="reader-stage" id="bookStage" aria-busy="false">
+                <div class="reader-progress-track" aria-hidden="true"><span id="bookReadingProgress"></span></div>
+                <div class="reader-status" id="bookStatus" role="status" aria-live="polite">The online reader loads when you reach this section.</div>
+                <div class="reader-stage" id="bookStage" tabindex="0" aria-label="Current book page" aria-busy="false">
                     <div class="reader-placeholder" id="bookPlaceholder">
                         <div class="reader-symbol" aria-hidden="true">∑</div>
                         <strong>From Geometry to<br>Agentic AI</strong>
-                        <span>Read the original PDF here or open the complete document in your browser.</span>
-                        <button type="button" class="btn" id="bookStart">Load PDF preview</button>
+                        <span id="bookPlaceholderText">Read the complete book directly on this website.</span>
+                        <button type="button" class="btn" id="bookStart">Start reading</button>
                     </div>
                     <div id="bookCanvasWrap" class="reader-canvas-wrap" hidden></div>
-                    <iframe id="bookNativeFrame" class="reader-native"
-                            title="Native PDF viewer for From Geometry to Agentic AI"
-                            loading="lazy" hidden></iframe>
                 </div>
                 <div class="reader-footer">
-                    <span>Use the original PDF for text selection, search and printing.</span>
-                    <a href="./From_Geometry_to_Agentic_AI.pdf" target="_blank" rel="noopener">Open accessible original PDF ↗</a>
+                    <span>© 2026 Himalaya Singh · All rights reserved in original copyrightable content.</span>
+                    <span id="bookResumeInfo">Reading progress is saved on this device.</span>
                 </div>
                 <noscript>
                     <p style="padding:12px 16px;color:var(--muted);">
-                        JavaScript is disabled. <a href="./From_Geometry_to_Agentic_AI.pdf" target="_blank" rel="noopener">Open the PDF</a> or use the Download button.
+                        Please enable JavaScript in your browser to read the book online.
                     </p>
                 </noscript>
             </div>
         </div>
+        <dialog id="bookFocusDialog" class="reader-focus-dialog" aria-label="Focused book reading mode"></dialog>
     </div>
 </section>
+
 
 
 <!-- ===================== PROJECTS ===================== -->
@@ -1747,9 +1806,7 @@ dialog img {
                 </div>
 
                 <div class="button-row">
-                    <a class="btn" href="#book">Read Online ↓</a>
-                    <a class="btn secondary" href="./From_Geometry_to_Agentic_AI.pdf"
-                       download="From_Geometry_to_Agentic_AI.pdf">Download PDF</a>
+                    <a class="btn" href="#book-reader">Read Online ↓</a>
                 </div>
 
             </article>
@@ -2514,7 +2571,7 @@ const projects = [
     {
         id: "ai-book",
         category: ["ai", "research", "software"],
-        status: "Independent Technical Book · PDF Available",
+        status: "Independent Technical Book · Online Reading",
         title: "From Geometry to Agentic AI",
 
         description:
@@ -2550,7 +2607,7 @@ const projects = [
 
         outcome:
             "A living mathematics-first technical book, available to read " +
-            "online or download in full from the portfolio.",
+            "online through the dedicated reader on the portfolio.",
 
         book: true,
         images: []
@@ -2812,9 +2869,7 @@ function createProject(project) {
             ${project.book ? `
 
                 <div class="button-row">
-                    <a class="btn" href="#book">Read Book ↓</a>
-                    <a class="btn secondary" href="./From_Geometry_to_Agentic_AI.pdf"
-                       download="From_Geometry_to_Agentic_AI.pdf">Download PDF</a>
+                    <a class="btn" href="#book-reader">Read Book Online ↓</a>
                 </div>
 
             ` : ""}
@@ -3150,20 +3205,24 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 
-/* ===================== RESPONSIVE PDF BOOK READER ===================== */
+/* ===================== ONLINE-ONLY BOOK READER ===================== */
 (() => {
+    // This is used only by the canvas renderer, not exposed as a download link.
+    // A public static-site PDF is still retrievable from its URL; this is not DRM.
     const PDF_FILE = "./From_Geometry_to_Agentic_AI.pdf";
-    // Pinned PDF.js modules. The PDF is always served from the portfolio itself.
-    // The native browser viewer and direct links work independently of this module.
     const PDFJS_BASE = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/6.5.438/";
     const PDFJS_RESOURCES = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/";
+    const STORAGE_KEY = "hs-geometry-to-agentic-ai-last-page";
     const $ = id => document.getElementById(id);
     const reader = $("book-reader");
+    const readerHome = reader.parentElement;
+    const focusDialog = $("bookFocusDialog");
+    const focusButton = $("bookFocus");
     const stage = $("bookStage");
     const placeholder = $("bookPlaceholder");
+    const placeholderText = $("bookPlaceholderText");
     const startButton = $("bookStart");
     const canvasWrap = $("bookCanvasWrap");
-    const nativeFrame = $("bookNativeFrame");
     const status = $("bookStatus");
     const toolbar = $("bookToolbar");
     const pageInput = $("bookPage");
@@ -3195,24 +3254,37 @@ document.getElementById("year").textContent =
         zoomLabel.textContent = zoom === 1 ? "Fit" : Math.round(zoom * 100) + "%";
     }
 
-    function showNativeFallback(message) {
+    function rememberPage() {
+        try {
+            localStorage.setItem(STORAGE_KEY, String(pageNumber));
+            $("bookResumeInfo").textContent = "Your place is saved on this device.";
+        } catch (_) {
+            $("bookResumeInfo").textContent = "Reading progress is not saved in this browser.";
+        }
+    }
+
+    function showReaderError(message) {
         generation++;
         if (renderTask) {
             try { renderTask.cancel(); } catch (_) {}
         }
         if (loadingTask) {
-            Promise.resolve(loadingTask.destroy()).catch(() => {});
+            try { Promise.resolve(loadingTask.destroy()).catch(() => {}); } catch (_) {}
         }
         doc = null;
+        loadingTask = null;
+        renderTask = null;
         busy = false;
+        started = false;
         stage.setAttribute("aria-busy", "false");
         toolbar.hidden = true;
         canvasWrap.hidden = true;
-        placeholder.hidden = true;
-        nativeFrame.src = PDF_FILE + "#page=1&view=FitH";
-        nativeFrame.hidden = false;
+        placeholder.hidden = false;
+        placeholderText.textContent = "The online reader could not load. Check your connection or try again.";
+        startButton.textContent = "Try again";
+        startButton.disabled = false;
         status.textContent = message;
-        edition.textContent = "Original PDF";
+        edition.textContent = "Online reader unavailable";
     }
 
     async function renderPage() {
@@ -3231,10 +3303,12 @@ document.getElementById("year").textContent =
             if (token !== generation) return;
             const initial = page.getViewport({ scale: 1 });
             const styles = getComputedStyle(stage);
-            const available = Math.max(200, stage.clientWidth -
+            const widthAtRender = stage.clientWidth;
+            const available = Math.max(200, widthAtRender -
                 parseFloat(styles.paddingLeft || 0) - parseFloat(styles.paddingRight || 0));
-            const viewport = page.getViewport({ scale: (available / initial.width) * zoom });
-            // Keep memory bounded on high-DPI phones and very large pages.
+            // Keep a comfortable reading width on large screens; allow further zoom.
+            const fitWidth = Math.min(900, available);
+            const viewport = page.getViewport({ scale: (fitWidth / initial.width) * zoom });
             const pixelRatio = Math.min(window.devicePixelRatio || 1, 2,
                 Math.sqrt(9000000 / (viewport.width * viewport.height)),
                 4096 / Math.max(viewport.width, viewport.height));
@@ -3244,7 +3318,7 @@ document.getElementById("year").textContent =
             canvas.style.width = Math.floor(viewport.width) + "px";
             canvas.style.height = Math.floor(viewport.height) + "px";
             canvas.setAttribute("role", "img");
-            canvas.setAttribute("aria-label", "Book PDF, page " + wantedPage + " of " + doc.numPages);
+            canvas.setAttribute("aria-label", "Book page " + wantedPage + " of " + doc.numPages);
             renderTask = page.render({
                 canvas: canvas,
                 viewport: viewport,
@@ -3255,20 +3329,23 @@ document.getElementById("year").textContent =
             canvasWrap.replaceChildren(canvas);
             canvasWrap.hidden = false;
             placeholder.hidden = true;
-            nativeFrame.hidden = true;
             stage.scrollTop = 0;
             stage.scrollLeft = 0;
-            status.textContent = "Page " + wantedPage + " of " + doc.numPages;
-            lastWidth = stage.clientWidth;
+            const position = Math.round(100 * wantedPage / doc.numPages);
+            status.textContent = "Page " + wantedPage + " of " + doc.numPages + " · " + position + "% through the book";
+            $("bookReadingProgress").style.width = position + "%";
+            lastWidth = widthAtRender;
+            rememberPage();
         } catch (error) {
             if (token !== generation || error?.name === "RenderingCancelledException") return;
-            console.warn("PDF page rendering failed", error);
-            showNativeFallback("Online preview could not display this page. Open or download the original PDF using the buttons.");
+            console.warn("Book page rendering failed", error);
+            showReaderError("This page could not be displayed. Please try the reader again.");
         } finally {
             if (token === generation) {
                 busy = false;
                 stage.setAttribute("aria-busy", "false");
                 updateControls();
+                if (doc && Math.abs(stage.clientWidth - lastWidth) > 3) scheduleRefit();
             }
         }
     }
@@ -3276,16 +3353,17 @@ document.getElementById("year").textContent =
     async function loadReader() {
         if (started) return;
         started = true;
+        busy = true;
         startButton.disabled = true;
-        startButton.textContent = "Loading PDF…";
+        startButton.textContent = "Loading book…";
+        placeholderText.textContent = "Loading the online reading room.";
         stage.setAttribute("aria-busy", "true");
-        status.textContent = "Loading the book from your portfolio…";
+        status.textContent = "Loading the book…";
         try {
             let pdfjs, moduleBase = PDFJS_BASE;
             try {
                 pdfjs = await import(moduleBase + "pdf.min.mjs");
             } catch (modernError) {
-                // Older browsers can attempt the compatibility build.
                 moduleBase = PDFJS_RESOURCES + "legacy/build/";
                 pdfjs = await import(moduleBase + "pdf.min.mjs");
             }
@@ -3302,19 +3380,23 @@ document.getElementById("year").textContent =
                 disableStream: true
             });
             loadingTask.onProgress = ({loaded, total}) => {
-                if (!doc && total > 0) {
-                    status.textContent = "Loading PDF… " + Math.min(100, Math.round(100 * loaded / total)) + "%";
-                }
+                if (!doc && total > 0) status.textContent = "Loading book… " + Math.min(100, Math.round(100 * loaded / total)) + "%";
             };
             doc = await loadingTask.promise;
-            pageNumber = 1;
-            edition.textContent = doc.numPages + " pages · PDF";
+            let saved = 1;
+            try {
+                const previous = Number(localStorage.getItem(STORAGE_KEY));
+                if (Number.isInteger(previous) && previous > 0) saved = previous;
+            } catch (_) {}
+            pageNumber = Math.min(doc.numPages, saved);
+            zoom = 1;
+            edition.textContent = doc.numPages + " pages · Online edition";
             toolbar.hidden = false;
             updateControls();
             await renderPage();
         } catch (error) {
-            console.warn("PDF.js reader unavailable", error);
-            showNativeFallback("Using the browser's PDF viewer. If the embedded preview is unavailable on this device, use Open full book or Download full PDF.");
+            console.warn("Online book reader unavailable", error);
+            showReaderError("The online reader is temporarily unavailable. Try again or refresh this page.");
         }
     }
 
@@ -3340,6 +3422,13 @@ document.getElementById("year").textContent =
             renderPage();
         }
     }
+    function scheduleRefit() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            if (doc && !busy && Math.abs(stage.clientWidth - lastWidth) > 3) renderPage();
+        }, 180);
+    }
+
     $("bookPrev").addEventListener("click", () => goToPage(pageNumber - 1));
     $("bookNext").addEventListener("click", () => goToPage(pageNumber + 1));
     $("bookGo").addEventListener("click", () => goToPage(pageInput.value));
@@ -3349,29 +3438,63 @@ document.getElementById("year").textContent =
     $("bookZoomOut").addEventListener("click", () => changeZoom(zoom - 0.25));
     $("bookZoomIn").addEventListener("click", () => changeZoom(zoom + 0.25));
     $("bookFit").addEventListener("click", () => changeZoom(1));
+    stage.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") { event.preventDefault(); goToPage(pageNumber - 1); }
+        if (event.key === "ArrowRight") { event.preventDefault(); goToPage(pageNumber + 1); }
+    });
     startButton.addEventListener("click", loadReader);
+    document.querySelectorAll('a[href="#book-reader"]').forEach(link => link.addEventListener("click", loadReader));
 
-    // Avoid slowing the main portfolio or eagerly loading a large PDF.
+    // Focus mode keeps the same custom reader inside the portfolio.
+    function restoreReader() {
+        if (reader.parentElement !== readerHome) readerHome.appendChild(reader);
+        focusButton.textContent = "⤢ Focus mode";
+        focusButton.setAttribute("aria-expanded", "false");
+        focusButton.setAttribute("aria-label", "Enter focused reading mode");
+        document.body.classList.remove("book-focus-open");
+        focusButton.focus({preventScroll:true});
+        scheduleRefit();
+    }
+    if (typeof focusDialog.showModal === "function") {
+        focusButton.addEventListener("click", () => {
+            if (focusDialog.open) {
+                focusDialog.close();
+                return;
+            }
+            try {
+                focusDialog.appendChild(reader);
+                focusDialog.showModal();
+                focusButton.textContent = "× Exit focus";
+                focusButton.setAttribute("aria-expanded", "true");
+                focusButton.setAttribute("aria-label", "Exit focused reading mode");
+                document.body.classList.add("book-focus-open");
+                focusButton.focus({preventScroll:true});
+                loadReader();
+                scheduleRefit();
+            } catch (_) { restoreReader(); }
+        });
+        focusDialog.addEventListener("close", restoreReader);
+    } else {
+        focusButton.hidden = true;
+    }
+
     if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(entries => {
             if (entries.some(entry => entry.isIntersecting)) {
                 observer.disconnect();
                 loadReader();
             }
-        }, { rootMargin: "180px" });
+        }, { rootMargin: "160px" });
         observer.observe(reader);
     }
-    // Refit on device rotation or window resize; no extra load for scroll events.
     if ("ResizeObserver" in window) {
-        const resizeObserver = new ResizeObserver(() => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                if (doc && !busy && Math.abs(stage.clientWidth - lastWidth) > 3) renderPage();
-            }, 180);
-        });
+        const resizeObserver = new ResizeObserver(scheduleRefit);
         resizeObserver.observe(stage);
+    } else {
+        window.addEventListener("resize", scheduleRefit);
     }
 })();
+
 
 </script>
 
